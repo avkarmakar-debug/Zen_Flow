@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#EDE8DF"/>
+    </linearGradient>
+    <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A9B8E"/>
+      <stop offset="100%" stop-color="#607164"/>
+    </linearGradient>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0BEB2"/>
+      <stop offset="100%" stop-color="#849688"/>
+    </linearGradient>
+    <linearGradient id="s3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7B398"/>
+      <stop offset="100%" stop-color="#C88B6E"/>
+    </linearGradient>
+    <linearGradient id="s4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EED4A2"/>
+      <stop offset="100%" stop-color="#D2AE72"/>
+    </linearGradient>
+    <linearGradient id="s5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DDD6C9"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22201E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22201E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <ellipse cx="256" cy="404" rx="136" ry="22" fill="url(#shadow)"/>
+  <!-- Base stone -->
+  <ellipse cx="256" cy="368" rx="126" ry="44" fill="url(#s1)"/>
+  <ellipse cx="236" cy="350" rx="68" ry="12" fill="#FFFFFF" opacity="0.16"/>
+  <!-- Second stone -->
+  <ellipse cx="258" cy="306" rx="102" ry="37" fill="url(#s2)"/>
+  <ellipse cx="240" cy="291" rx="54" ry="10" fill="#FFFFFF" opacity="0.2"/>
+  <!-- Third stone -->
+  <ellipse cx="254" cy="249" rx="79" ry="31" fill="url(#s3)"/>
+  <ellipse cx="239" cy="236" rx="40" ry="8" fill="#FFFFFF" opacity="0.24"/>
+  <!-- Fourth stone -->
+  <ellipse cx="257" cy="199" rx="58" ry="25" fill="url(#s4)"/>
+  <ellipse cx="246" cy="189" rx="28" ry="7" fill="#FFFFFF" opacity="0.28"/>
+  <!-- Top pebble -->
+  <ellipse cx="256" cy="157" rx="34" ry="21" fill="url(#s5)"/>
+  <ellipse cx="248" cy="149" rx="14" ry="5" fill="#FFFFFF" opacity="0.65"/>
+</svg>

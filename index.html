@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="kyoto" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Zen Flow — Editorial ADHD &amp; Ambition Planner</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" id="meta-theme-color" content="#F5F2EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Zen Flow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F5F2EB'/%3E%3Cellipse cx='32' cy='46' rx='20' ry='6.5' fill='%237D9B84'/%3E%3Cellipse cx='32' cy='35' rx='15' ry='5.2' fill='%23D98A6C'/%3E%3Cellipse cx='32' cy='25' rx='10.5' ry='4.2' fill='%23CFA15A'/%3E%3Cellipse cx='32' cy='16.5' rx='6.2' ry='3.2' fill='%237B8FA1'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* === 1. PALETTES (4 CURATED LIGHT & DARK THEMES) === */
+    :root, [data-palette="kyoto"][data-mode="light"] {
+      --bg-app: #F5F2EB; --bg-card: #FFFDF9; --bg-subtle: #EFECE4; --bg-glass: rgba(245,242,235,0.82);
+      --ink: #1E1D1B; --ink-muted: #6A665F; --ink-soft: #9A958C;
+      --border: rgba(30,29,27,0.09); --border-strong: rgba(30,29,27,0.16);
+      --accent-1: #6B8E78; --accent-2: #D4846A; --accent-3: #7A8FA3; --accent-4: #CFA15A; --accent-5: #9887B8;
+      --shadow: 0 2px 14px rgba(30,29,27,0.04); --shadow-lg: 0 14px 38px rgba(30,29,27,0.12);
+    }
+    [data-palette="kyoto"][data-mode="dark"] {
+      --bg-app: #151413; --bg-card: #1E1D1B; --bg-subtle: #272522; --bg-glass: rgba(21,20,19,0.84);
+      --ink: #F2EFE9; --ink-muted: #A49F96; --ink-soft: #757068;
+      --border: rgba(242,239,233,0.09); --border-strong: rgba(242,239,233,0.18);
+      --accent-1: #84AC93; --accent-2: #E29B83; --accent-3: #95ACC2; --accent-4: #DFB572; --accent-5: #B2A2D4;
+      --shadow: 0 2px 16px rgba(0,0,0,0.28); --shadow-lg: 0 16px 42px rgba(0,0,0,0.5);
+    }
+    [data-palette="matcha"][data-mode="light"] {
+      --bg-app: #F3F4EE; --bg-card: #FCFDF9; --bg-subtle: #E8EBE0; --bg-glass: rgba(243,244,238,0.84);
+      --ink: #1C2620; --ink-muted: #5C6B61; --ink-soft: #8A998F;
+      --border: rgba(28,38,32,0.09); --border-strong: rgba(28,38,32,0.17);
+      --accent-1: #5E8A6A; --accent-2: #C9826B; --accent-3: #6B8B8C; --accent-4: #C79F56; --accent-5: #8E84A8;
+      --shadow: 0 2px 14px rgba(28,38,32,0.04); --shadow-lg: 0 14px 38px rgba(28,38,32,0.12);
+    }
+    [data-palette="matcha"][data-mode="dark"] {
+      --bg-app: #121714; --bg-card: #1A211D; --bg-subtle: #232C27; --bg-glass: rgba(18,23,20,0.84);
+      --ink: #ECF1EC; --ink-muted: #98A89D; --ink-soft: #6C7D72;
+      --border: rgba(236,241,236,0.09); --border-strong: rgba(236,241,236,0.18);
+      --accent-1: #7CB08A; --accent-2: #DF9A84; --accent-3: #87A9AA; --accent-4: #DCB670; --accent-5: #A99EC4;
+      --shadow: 0 2px 16px rgba(0,0,0,0.3); --shadow-lg: 0 16px 42px rgba(0,0,0,0.52);
+    }
+    [data-palette="dusk"][data-mode="light"] {
+      --bg-app: #F4F2F7; --bg-card: #FDFCFF; --bg-subtle: #EAE6F0; --bg-glass: rgba(244,242,247,0.84);
+      --ink: #221E29; --ink-muted: #686175; --ink-soft: #968FA3;
+      --border: rgba(34,30,41,0.09); --border-strong: rgba(34,30,41,0.17);
+      --accent-1: #7D6FA3; --accent-2: #D1847E; --accent-3: #6F8FA8; --accent-4: #CCA162; --accent-5: #6D9682;
+      --shadow: 0 2px 14px rgba(34,30,41,0.05); --shadow-lg: 0 14px 38px rgba(34,30,41,0.12);
+    }
+    [data-palette="dusk"][data-mode="dark"] {
+      --bg-app: #141219; --bg-card: #1E1B24; --bg-subtle: #282430; --bg-glass: rgba(20,18,25,0.84);
+      --ink: #F2EFF7; --ink-muted: #A49CB3; --ink-soft: #776F87;
+      --border: rgba(242,239,247,0.09); --border-strong: rgba(242,239,247,0.18);
+      --accent-1: #A597CC; --accent-2: #E49D97; --accent-3: #8FAEC7; --accent-4: #DFB87A; --accent-5: #87B59F;
+      --shadow: 0 2px 16px rgba(0,0,0,0.32); --shadow-lg: 0 16px 42px rgba(0,0,0,0.55);
+    }
+    [data-palette="espresso"][data-mode="light"] {
+      --bg-app: #F6F1EA; --bg-card: #FFFBF6; --bg-subtle: #EDE4D8; --bg-glass: rgba(246,241,234,0.84);
+      --ink: #2A211B; --ink-muted: #736358; --ink-soft: #A39286;
+      --border: rgba(42,33,27,0.09); --border-strong: rgba(42,33,27,0.17);
+      --accent-1: #B86B4B; --accent-2: #768D73; --accent-3: #7A8899; --accent-4: #C9984F; --accent-5: #967B8E;
+      --shadow: 0 2px 14px rgba(42,33,27,0.05); --shadow-lg: 0 14px 38px rgba(42,33,27,0.13);
+    }
+    [data-palette="espresso"][data-mode="dark"] {
+      --bg-app: #171310; --bg-card: #221C18; --bg-subtle: #2D2520; --bg-glass: rgba(23,19,16,0.85);
+      --ink: #F5EFE8; --ink-muted: #AE9F93; --ink-soft: #7E7065;
+      --border: rgba(245,239,232,0.09); --border-strong: rgba(245,239,232,0.18);
+      --accent-1: #D48767; --accent-2: #92AD8F; --accent-3: #96A6B8; --accent-4: #DFB16A; --accent-5: #B599AC;
+      --shadow: 0 2px 16px rgba(0,0,0,0.34); --shadow-lg: 0 16px 42px rgba(0,0,0,0.56);
+    }
+
+    /* === 2. BASE & PAPER GRAIN === */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background: var(--bg-app); color: var(--ink); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; line-height: 1.5; transition: background-color .22s ease, color .22s ease; overflow-x: hidden; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .font-serif { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* === 3. LAYOUT & CERAMIC CARDS === */
+    .app-header { position: sticky; top: 0; z-index: 40; background: var(--bg-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1240px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .app-main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); transition: border-color .2s, background-color .2s; }
+    .card-subtle { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .wrap { flex-wrap: wrap; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .col-4 { grid-column: span 4; } .col-5 { grid-column: span 5; } .col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; } .col-12 { grid-column: span 12; }
+
+    /* === 4. BUTTONS, INPUTS, PILLS === */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform .12s, background-color .15s, border-color .15s, opacity .15s; white-space: nowrap; }
+    .btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--ink); color: var(--bg-card); border-color: var(--ink); }
+    .btn-primary:hover { opacity: 0.9; background: var(--ink); }
+    .btn-accent { background: var(--accent-1); color: #fff; border-color: var(--accent-1); }
+    .btn-accent:hover { opacity: 0.92; background: var(--accent-1); }
+    .btn-sm { padding: 5px 11px; font-size: 11.5px; }
+    .btn-icon { width: 34px; height: 34px; padding: 0; border-radius: 50%; }
+    .btn-icon.btn-sm { width: 28px; height: 28px; }
+    .input, .select { padding: 8px 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--ink); font: inherit; font-size: 13px; outline: none; transition: border-color .15s; }
+    .input:focus, .select:focus { border-color: var(--accent-1); background: var(--bg-card); }
+    .input-full { width: 100%; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--bg-subtle); color: var(--ink-muted); }
+    .pill-deep { background: rgba(152,135,184,0.18); color: var(--accent-5); }
+    .pill-steady { background: rgba(107,142,120,0.18); color: var(--accent-1); }
+    .pill-low { background: rgba(207,161,90,0.2); color: var(--accent-4); }
+    .pill-high { background: rgba(212,132,106,0.2); color: var(--accent-2); }
+
+    /* === 5. NAVIGATION === */
+    .tab-bar { display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 6px 13px; border-radius: 999px; border: none; background: transparent; color: var(--ink-muted); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s; }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { background: var(--ink); color: var(--bg-card); }
+    .dropdown-wrap { position: relative; }
+    .dropdown-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 248px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 8px; box-shadow: var(--shadow-lg); display: none; z-index: 60; }
+    .dropdown-menu.open { display: flex; flex-direction: column; gap: 3px; }
+    .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: var(--bg-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid var(--border); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
+    .mobile-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; border: none; background: transparent; color: var(--ink-muted); font: inherit; font-size: 10.5px; font-weight: 600; padding: 5px 10px; border-radius: 12px; cursor: pointer; }
+    .mobile-nav-btn.active { color: var(--ink); }
+
+    /* === 6. ZERO-FLASH CHECKBOXES & PROGRESS === */
+    .zen-check { width: 20px; height: 20px; border-radius: 50%; border: 1.8px solid var(--border-strong); background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; transition: background-color .18s, border-color .18s, transform .18s; color: #fff; }
+    .zen-check svg { opacity: 0; transform: scale(0.5); transition: opacity .15s, transform .18s cubic-bezier(.34,1.56,.64,1); }
+    .zen-check.checked { background: var(--accent-1); border-color: var(--accent-1); transform: scale(1.06); }
+    .zen-check.checked svg { opacity: 1; transform: scale(1); }
+    .zen-row.is-done .zen-item-text { text-decoration: line-through; color: var(--ink-soft); }
+    .progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--accent-1); transition: width .35s cubic-bezier(.22,1,.36,1), background-color .25s; }
+
+    /* === 7. NOTEBOOK RICH-TEXT EDITOR === */
+    .nb-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .nb-tool-btn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 9px; border: 1px solid transparent; background: var(--bg-subtle); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; }
+    .nb-tool-btn:hover { border-color: var(--border-strong); }
+    .nb-tool-btn.is-active { background: var(--ink); color: var(--bg-card); }
+    #nb-editor { min-height: 360px; outline: none; font-size: 14.5px; line-height: 1.7; }
+    #nb-editor h1 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 500; margin: 12px 0 6px; }
+    #nb-editor h2 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 500; margin: 10px 0 5px; }
+    #nb-editor p { margin: 4px 0; }
+    #nb-editor ul { padding-left: 22px; margin: 6px 0; }
+    #nb-editor blockquote { margin: 8px 0; padding: 6px 14px; border-left: 3px solid var(--accent-1); color: var(--ink-muted); font-style: italic; background: var(--bg-subtle); border-radius: 0 10px 10px 0; }
+    .nb-task { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; border-radius: 10px; margin: 3px 0; position: relative; }
+    .nb-task:hover { background: var(--bg-subtle); }
+    .nb-task-cb { width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 1.7px solid var(--border-strong); background: transparent; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: #fff; user-select: none; transition: background-color .16s, border-color .16s; }
+    .nb-task[data-done="true"] .nb-task-cb { background: var(--accent-1); border-color: var(--accent-1); }
+    .nb-task-text { flex: 1; min-width: 0; outline: none; }
+    .nb-task[data-done="true"] .nb-task-text { text-decoration: line-through; color: var(--ink-soft); }
+    .nb-promote { opacity: 0; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--accent-1); cursor: pointer; user-select: none; transition: opacity .15s; flex-shrink: 0; }
+    .nb-task:hover .nb-promote, .nb-task:focus-within .nb-promote { opacity: 1; }
+
+    /* === 8. CALENDAR, FITNESS HEATMAP, MODALS, DRAWER, NOW VIEW === */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .cal-cell { min-height: 92px; padding: 6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-card); cursor: pointer; transition: background-color .15s; }
+    .cal-cell:hover { background: var(--bg-subtle); }
+    .cal-cell.empty { background: var(--bg-subtle); opacity: 0.45; cursor: default; }
+    .cal-pill { font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 7px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: grab; }
+    .drop-active { outline: 2px dashed var(--accent-1) !important; background: rgba(107,142,120,0.12) !important; }
+    .heatmap-card { background: #1B1A18; color: #F2EFE9; border-radius: 22px; padding: 20px; border: 1px solid rgba(255,255,255,0.08); }
+    .heatmap-dot { aspect-ratio: 1; border-radius: 50%; border: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; cursor: pointer; background: #2D2B28; color: #9A958C; transition: transform .12s, background-color .15s; }
+    .heatmap-dot.trained { background: #7D9B84; color: #151413; }
+    .heatmap-dot.is-today { box-shadow: 0 0 0 2px #F2EFE9; }
+
+    .overlay { position: fixed; inset: 0; z-index: 70; background: rgba(20,19,17,0.48); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .overlay.open { display: flex; }
+    .drawer-overlay { position: fixed; inset: 0; z-index: 70; background: rgba(20,19,17,0.48); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; }
+    .drawer-overlay.open { display: flex; }
+    .drawer-sheet { width: 100%; max-width: 540px; background: var(--bg-card); border-radius: 26px 26px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); box-shadow: var(--shadow-lg); max-height: 85vh; overflow-y: auto; animation: slideUp .22s ease-out; }
+    .now-overlay { position: fixed; inset: 0; z-index: 80; background: var(--bg-app); display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 24px 16px; overflow-y: auto; }
+    .now-overlay.open { display: flex; }
+    .halo { width: 220px; height: 220px; border-radius: 50%; border: 1.5px solid var(--border-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background: var(--bg-card); box-shadow: 0 0 0 14px rgba(107,142,120,0.08); animation: breathe 6s ease-in-out infinite; }
+    .toast-host { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 90; pointer-events: none; }
+    .toast { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg-card); font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-lg); animation: fadeLift .2s ease-out; }
+    .confetti-bit { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 100; }
+
+    @keyframes fadeLift { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 10px rgba(107,142,120,0.07); } 50% { box-shadow: 0 0 0 24px rgba(107,142,120,0.14); } }
+    .tab-enter { animation: fadeLift .22s ease-out; }
+
+    @media (max-width: 960px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .col-4, .col-5, .col-7, .col-8 { grid-column: span 12; }
+    }
+    @media (max-width: 860px) {
+      #desktop-tab-bar, .hide-mobile { display: none !important; }
+      .mobile-nav { display: flex !important; }
+      .app-main { padding-bottom: 92px; }
+      .toast-host { bottom: 78px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY FROSTED-GLASS HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" class="row" style="border:none;background:transparent;cursor:pointer;padding:0;color:var(--ink);" onclick="setActiveTab('today')" title="Zen Flow">
+        <span style="width:34px;height:34px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <ellipse cx="12" cy="18.5" rx="7.8" ry="2.5" fill="var(--accent-1)"/>
+            <ellipse cx="12" cy="14" rx="6" ry="2.1" fill="var(--accent-2)"/>
+            <ellipse cx="12" cy="10" rx="4.2" ry="1.7" fill="var(--accent-4)"/>
+            <ellipse cx="12" cy="6.6" rx="2.5" ry="1.3" fill="var(--accent-3)"/>
+          </svg>
+        </span>
+        <span class="font-serif hide-mobile" style="font-size:17px;font-weight:500;">Zen Flow</span>
+      </button>
+
+      <nav id="desktop-tab-bar" class="tab-bar" aria-label="Main navigation"></nav>
+
+      <div class="row" style="gap:6px;">
+        <button type="button" id="cloud-sync-pill" class="btn btn-sm" onclick="openCloudModal()" title="Cloud Sync &amp; PWA Hosting" style="padding:6px 11px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span id="cloud-sync-dot" style="width:6px;height:6px;border-radius:50%;background:var(--ink-soft);"></span>
+          <span id="cloud-sync-label" class="hide-mobile" style="font-size:11.5px;">Local</span>
+        </button>
+        <button type="button" id="header-focus-btn" class="btn btn-primary btn-sm" onclick="openNowView()" title="Tunnel-Vision Now View">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="header-focus-clock" class="font-mono">Now</span>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm" onclick="openQuickAddModal()" title="Natural-Language Quick Add (+)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm hide-mobile" onclick="openSearchModal()" title="Global Search (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm hide-mobile" onclick="cyclePalette()" title="Switch Palette (Kyoto / Matcha / Dusk / Espresso)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="14.5" cy="9" r="1" fill="currentColor"/><circle cx="15.5" cy="14" r="1" fill="currentColor"/></svg>
+        </button>
+        <button type="button" id="theme-btn" class="btn btn-icon btn-sm" onclick="toggleMode()" title="Toggle Light / Dark Mode"></button>
+        <div class="dropdown-wrap hide-mobile">
+          <button type="button" class="btn btn-icon btn-sm" onclick="toggleMoreDropdown(event)" title="Modules, Review &amp; Backup">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+          </button>
+          <div id="more-dropdown" class="dropdown-menu"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION MOUNT -->
+  <main id="app-main" class="app-main"></main>
+
+  <!-- ADAPTIVE MOBILE BOTTOM NAVIGATION -->
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation"></nav>
+
+  <!-- MODAL, DRAWER, NOW VIEW & TOAST HOSTS -->
+  <div id="modal-overlay" class="overlay" onclick="if(event.target===this)closeModal()"></div>
+  <div id="drawer-overlay" class="drawer-overlay" onclick="if(event.target===this)closeDrawer()"></div>
+  <div id="now-overlay" class="now-overlay"></div>
+  <div id="toast-host" class="toast-host"></div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="json-import-input" accept=".json" style="display:none" onchange="handleJSONImport(event)" />
+  <input type="file" id="ics-import-input" accept=".ics,text/calendar" style="display:none" onchange="handleICSImport(event)" />
+
+  <script>
+    /* =========================================================================
+       ZEN FLOW — EDITORIAL ADHD & AMBITION PLANNER (CLEAN SINGLE-FILE ENGINE)
+       ========================================================================= */
+    const STORAGE_KEY = 'zen_flow_adhd_editorial_v1';
+    const BAKED_FIREBASE_CONFIG = null; // Optional: paste your Firebase config object here to bake it directly
+    const FIREBASE_CONFIG_KEY = 'zen_flow_firebase_config_v1';
+    const DEVICE_ID_KEY = 'zen_flow_device_id_v1';
+    const DEVICE_ID = (() => {
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) { id = 'dev_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem(DEVICE_ID_KEY, id); }
+        return id;
+      } catch (e) { return 'dev_' + Math.random().toString(36).slice(2, 10); }
+    })();
+
+    const ICONS = {
+      check: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      sun: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+      moon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>`,
+      play: `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+      trash: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+      cloud: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+      spark: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/></svg>`,
+      task: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8.5 12.2 2.3 2.3 4.7-4.7"/></svg>`,
+    };
+
+    const ALL_TABS = [
+      { id: 'today', label: 'Today', core: true },
+      { id: 'work', label: 'Work', core: true },
+      { id: 'parking', label: 'Parking Lot', core: true },
+      { id: 'calendar', label: 'Calendar', core: true },
+      { id: 'notebook', label: 'Notebook', core: true },
+      { id: 'groceries', label: 'Groceries', core: false },
+      { id: 'selfcare', label: 'Self Care', core: false },
+      { id: 'fitness', label: 'Fitness', core: false },
+      { id: 'finance', label: 'Finance', core: false },
+    ];
+    const PALETTES = ['kyoto', 'matcha', 'dusk', 'espresso'];
+    const CURRENCIES = ['₹', '$', '€', '£'];
+    const EXP_CATS = ['Food', 'Transit', 'Home', 'Health', 'Tech', 'Learning', 'Leisure', 'Other'];
+    const uid = () => 'id_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+
+    /* === 1. LOCAL-TIMEZONE-SAFE DATE HELPERS === */
+    function getLocalDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function parseLocalDate(key) {
+      const [y, m, d] = String(key || getLocalDateKey()).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0);
+    }
+    let todayKey = getLocalDateKey(new Date());
+    function addDays(iso, delta) { const d = parseLocalDate(iso); d.setDate(d.getDate() + delta); return getLocalDateKey(d); }
+    function getWeekNumber(iso) { const d = parseLocalDate(iso); const s = new Date(d.getFullYear(), 0, 1, 12, 0, 0); return Math.ceil((Math.floor((d - s) / 86400000) + s.getDay() + 1) / 7); }
+    function getSunWeekStart(iso) { const d = parseLocalDate(iso); d.setDate(d.getDate() - d.getDay()); return getLocalDateKey(d); }
+    function getMonWeekStart(iso) { const d = parseLocalDate(iso); const day = d.getDay(); d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day)); return getLocalDateKey(d); }
+    function formatShortDate(iso) { return parseLocalDate(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+    function formatDayName(iso) { return parseLocalDate(iso).toLocaleDateString('en-US', { weekday: 'long' }); }
+    function formatFullDate(iso) { return parseLocalDate(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }); }
+    function formatMonthYear(ym) { const [y, m] = String(ym).split('-').map(Number); return new Date(y, m - 1, 1, 12, 0, 0).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }); }
+    function shiftMonth(ym, delta) { const [y, m] = String(ym).split('-').map(Number); const d = new Date(y, m - 1 + delta, 1, 12, 0, 0); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function fmtMoney(v) { return `${state.settings.currency || '₹'}${(Number(v) || 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}`; }
+    function fmtMins(m) { const n = Number(m) || 0; return n >= 60 ? `${Math.floor(n / 60)}h ${n % 60 ? (n % 60) + 'm' : ''}`.trim() : `${n}m`; }
+
+    /* === 2. RECURRENCE HELPERS === */
+    function occursOnDate(item, iso) {
+      if (!item || !item.date) return false;
+      const rep = item.repeat || 'none';
+      if (rep === 'none') return item.date === iso;
+      if (iso < item.date) return false;
+      const s = parseLocalDate(item.date), t = parseLocalDate(iso);
+      if (rep === 'daily') return true;
+      if (rep === 'weekdays') return t.getDay() >= 1 && t.getDay() <= 5;
+      if (rep === 'weekly') return t.getDay() === s.getDay();
+      if (rep === 'monthly') return t.getDate() === s.getDate();
+      return false;
+    }
+    function isDoneOn(item, iso) { return item && item.repeat && item.repeat !== 'none' ? !!(item.completedDates && item.completedDates[iso]) : !!(item && item.done); }
+    function setDoneOn(item, iso, val) {
+      if (!item) return;
+      if (item.repeat && item.repeat !== 'none') {
+        if (!item.completedDates) item.completedDates = {};
+        if (val) item.completedDates[iso] = true; else delete item.completedDates[iso];
+      } else { item.done = !!val; }
+    }
+
+    /* === 3. DEFAULT STATE & DEFENSIVE NORMALIZATION === */
+    function createDefaultState() {
+      const cur = getLocalDateKey(new Date());
+      const curYM = cur.slice(0, 7);
+      const monWeek = getMonWeekStart(cur);
+      const dayNum = parseInt(cur.slice(8), 10);
+      const g1 = uid(), p1 = uid(), p2 = uid();
+      return {
+        _meta: { updatedAt: Date.now(), deviceId: DEVICE_ID },
+        settings: {
+          palette: 'kyoto', mode: 'light', currency: '₹', activeTab: 'today', activeDate: cur,
+          buffetPreset: 'calm',
+          visibleTabs: { today: true, work: true, parking: true, calendar: true, notebook: true, groceries: false, selfcare: false, fitness: false, finance: false },
+          lowBattery: false, heroView: 'stack', dailyCapacityMins: 360,
+          workFilter: 'all', workEnergy: 'all', calendarMonth: curYM, mealWeekStart: monWeek, fitnessWeekStart: monWeek, financeMonth: curYM,
+        },
+        workTasks: [
+          { id: uid(), date: cur, title: 'Ship core architecture draft', priority: 'High', energy: 'Deep', estMins: 60, actualMins: 45, repeat: 'none', pin: 'big1', done: false, completedDates: {}, steps: [{ id: uid(), text: 'Open doc & write 3 bullet headers', done: true }, { id: uid(), text: 'Draft main section (20m)', done: false }] },
+          { id: uid(), date: cur, title: 'Clear inbox & client replies', priority: 'Medium', energy: 'Steady', estMins: 30, actualMins: 25, repeat: 'weekdays', pin: 'sup1', done: false, completedDates: { [cur]: true }, steps: [] },
+          { id: uid(), date: cur, title: 'Organize project assets', priority: 'Low', energy: 'Low Battery', estMins: 20, actualMins: 0, repeat: 'none', pin: 'sup2', done: false, completedDates: {}, steps: [{ id: uid(), text: 'Sort screenshots into folder', done: false }] },
+          { id: uid(), date: addDays(cur, -1), title: 'Review analytics metrics', priority: 'Medium', energy: 'Steady', estMins: 25, actualMins: 0, repeat: 'none', pin: 'none', done: false, completedDates: {}, steps: [] },
+        ],
+        parkingLot: [
+          { id: uid(), text: 'Build a personal reading tracker widget', cat: 'Idea', created: cur },
+          { id: uid(), text: 'Research ergonomic split keyboards', cat: 'Side Quest', created: cur },
+          { id: uid(), text: 'Order replacement coffee filters', cat: 'Errand', created: cur },
+        ],
+        schedule: {
+          [cur]: [
+            { id: uid(), time: '08:00 am', title: 'Morning reset + sunlight', cat: 'selfcare', done: true, focusedMins: 0 },
+            { id: uid(), time: '09:30 am', title: 'Deep work sprint (Big 1)', cat: 'work', done: false, focusedMins: 25 },
+            { id: uid(), time: '01:00 pm', title: 'Lunch & walk outside', cat: 'meal', done: false, focusedMins: 0 },
+            { id: uid(), time: '05:30 pm', title: 'Strength / mobility session', cat: 'fitness', done: false, focusedMins: 0 },
+          ],
+        },
+        trackers: {
+          [cur]: {
+            items: [
+              { id: 'tr1', name: 'Supplements', done: true },
+              { id: 'tr2', name: 'Read 15 min', done: false },
+              { id: 'tr3', name: 'Meditate 5 min', done: false },
+            ],
+            water: 4, mood: 'Calm',
+          },
+        },
+        habits: [
+          { id: uid(), name: 'No phone first 20m', days: [true, true, true, true, false, false, false] },
+          { id: uid(), name: '10k steps / walk', days: [true, false, true, true, false, false, false] },
+          { id: uid(), name: '2L water', days: [true, true, true, false, false, false, false] },
+        ],
+        dopamineMenu: [
+          { id: uid(), text: 'Step outside for 5 min sunlight', dur: '5m' },
+          { id: uid(), text: 'Make an iced matcha / coffee', dur: '5m' },
+          { id: uid(), text: 'Play 1 favorite track & stretch', dur: '5m' },
+          { id: uid(), text: 'Short neighborhood walk (no phone)', dur: '15m' },
+        ],
+        calendarEvents: [
+          { id: uid(), date: cur, title: 'Weekly planning & review', time: '06:00 pm', color: 'sage', repeat: 'weekly' },
+          { id: uid(), date: addDays(cur, 2), title: 'Project milestone check-in', time: '11:00 am', color: 'sky', repeat: 'none' },
+          { id: uid(), date: addDays(cur, 4), title: 'Dinner with friends', time: '08:00 pm', color: 'peach', repeat: 'none' },
+        ],
+        monthHighlights: {
+          [curYM]: [
+            { id: uid(), title: 'Ship v1 of main side project', done: false },
+            { id: uid(), title: 'Complete 14 training days', done: false },
+          ],
+        },
+        notebook: {
+          activePageId: p1,
+          pages: [
+            { id: p1, title: 'Focus Scratchpad', updatedAt: formatShortDate(cur), content: '<h1>Today’s Clarity</h1><p>Keep the starting bar tiny. One stone at a time.</p><div class="nb-task" data-done="false"><span class="nb-task-cb" contenteditable="false"></span><span class="nb-task-text">Outline top 3 milestones for the week</span><button type="button" class="nb-promote" contenteditable="false">→ Work</button></div><div class="nb-task" data-done="true"><span class="nb-task-cb" contenteditable="false"></span><span class="nb-task-text">Clear desk before deep work</span><button type="button" class="nb-promote" contenteditable="false">→ Work</button></div><blockquote>Momentum comes from starting, not from waiting to feel ready.</blockquote>' },
+            { id: p2, title: 'Big Ideas', updatedAt: formatShortDate(cur), content: '<h2>Long-Term Bets</h2><ul><li>Write a concise weekly newsletter</li><li>Automate repetitive admin tasks</li></ul>' },
+          ],
+        },
+        activeGroceryListId: g1,
+        groceryLists: [
+          { id: g1, name: 'Weekly Essentials', items: [{ id: uid(), name: 'Oat milk', done: false }, { id: uid(), name: 'Eggs', done: true }, { id: uid(), name: 'Greek yogurt', done: false }, { id: uid(), name: 'Avocados', done: false }] },
+        ],
+        mealPlans: {
+          [monWeek]: {
+            Mon: { breakfast: { name: 'Overnight oats', ingredients: ['Oats', 'Oat milk'] }, lunch: { name: 'Quinoa bowl', ingredients: ['Quinoa', 'Spinach'] }, dinner: { name: 'Baked salmon', ingredients: ['Salmon', 'Broccoli'] } },
+            Tue: { breakfast: { name: 'Yogurt parfait', ingredients: ['Greek yogurt', 'Berries'] }, lunch: { name: 'Avocado toast', ingredients: ['Sourdough', 'Avocados'] }, dinner: { name: 'Tofu stir fry', ingredients: ['Tofu', 'Bell peppers'] } },
+          },
+        },
+        selfCareRoutines: {
+          morning: [{ id: 'sm1', name: 'Gentle Cleanser', tag: 'Daily' }, { id: 'sm2', name: 'Vitamin C / Hydrating Serum', tag: 'Daily' }, { id: 'sm3', name: 'SPF 50 Sunscreen', tag: 'Daily' }],
+          night: [{ id: 'sn1', name: 'Oil / Gentle Cleanse', tag: 'Daily' }, { id: 'sn2', name: 'Barrier Moisturizer', tag: 'Daily' }],
+          hair: [{ id: 'sh1', name: 'Scalp Massage (3m)', tag: 'Daily' }, { id: 'sh2', name: 'Rosemary Oil', tag: '2x/wk' }],
+        },
+        selfCareLogs: { [cur]: { sm1: true, sm2: true } },
+        fitness: {
+          weeklyGoal: 5,
+          sessions: [
+            { id: uid(), date: cur, title: 'Upper Body + Core', time: '05:30 pm', duration: 45, intensity: 'High', repeat: 'none', done: false, completedDates: {} },
+            { id: uid(), date: addDays(cur, -1), title: 'Brisk 30m Walk', time: '06:00 pm', duration: 30, intensity: 'Low', repeat: 'daily', done: false, completedDates: { [addDays(cur, -1)]: true } },
+          ],
+          trainedDays: { [curYM]: [1, 3, 5, 7, 9, dayNum].filter((v, i, a) => v <= dayNum && a.indexOf(v) === i) },
+        },
+        finance: {
+          expenses: [
+            { id: uid(), month: curYM, date: cur, amount: 450, note: 'Groceries & produce', type: 'Need', category: 'Food' },
+            { id: uid(), month: curYM, date: addDays(cur, -1), amount: 220, note: 'Iced coffee & pastry', type: 'Fun', category: 'Food' },
+            { id: uid(), month: curYM, date: addDays(cur, -2), amount: 1200, note: 'Desk lamp upgrade', type: 'Want', category: 'Home' },
+          ],
+          bills: [
+            { id: uid(), name: 'Rent / Housing', dueDay: 1, amount: 15000, paidMonths: { [curYM]: true } },
+            { id: uid(), name: 'Internet & Phone', dueDay: 15, amount: 1200, paidMonths: {} },
+            { id: uid(), name: 'Gym Membership', dueDay: 18, amount: 1500, paidMonths: {} },
+          ],
+          income: [
+            { id: uid(), month: curYM, source: 'Primary Salary', date: cur, amount: 65000 },
+          ],
+        },
+      };
+    }
+
+    function normalizeState(raw) {
+      const def = createDefaultState();
+      if (!raw || typeof raw !== 'object') return def;
+      return {
+        ...def, ...raw,
+        _meta: { updatedAt: Number(raw._meta?.updatedAt) || Date.now(), deviceId: raw._meta?.deviceId || DEVICE_ID },
+        settings: {
+          ...def.settings, ...(raw.settings || {}),
+          visibleTabs: { ...def.settings.visibleTabs, ...(raw.settings?.visibleTabs || {}) },
+          activeDate: todayKey,
+        },
+        workTasks: Array.isArray(raw.workTasks) ? raw.workTasks.map(t => ({ steps: [], completedDates: {}, energy: 'Steady', estMins: 30, actualMins: 0, pin: 'none', repeat: 'none', ...t })) : def.workTasks,
+        parkingLot: Array.isArray(raw.parkingLot) ? raw.parkingLot : def.parkingLot,
+        schedule: raw.schedule && typeof raw.schedule === 'object' ? raw.schedule : def.schedule,
+        trackers: raw.trackers && typeof raw.trackers === 'object' ? raw.trackers : def.trackers,
+        habits: Array.isArray(raw.habits) ? raw.habits : def.habits,
+        dopamineMenu: Array.isArray(raw.dopamineMenu) ? raw.dopamineMenu : def.dopamineMenu,
+        calendarEvents: Array.isArray(raw.calendarEvents) ? raw.calendarEvents : def.calendarEvents,
+        monthHighlights: raw.monthHighlights && typeof raw.monthHighlights === 'object' ? raw.monthHighlights : def.monthHighlights,
+        notebook: raw.notebook && Array.isArray(raw.notebook.pages) ? raw.notebook : def.notebook,
+        groceryLists: Array.isArray(raw.groceryLists) && raw.groceryLists.length ? raw.groceryLists : def.groceryLists,
+        mealPlans: raw.mealPlans && typeof raw.mealPlans === 'object' ? raw.mealPlans : def.mealPlans,
+        selfCareRoutines: raw.selfCareRoutines && raw.selfCareRoutines.morning ? raw.selfCareRoutines : def.selfCareRoutines,
+        selfCareLogs: raw.selfCareLogs && typeof raw.selfCareLogs === 'object' ? raw.selfCareLogs : def.selfCareLogs,
+        fitness: { ...def.fitness, ...(raw.fitness || {}), sessions: Array.isArray(raw.fitness?.sessions) ? raw.fitness.sessions : def.fitness.sessions, trainedDays: raw.fitness?.trainedDays || def.fitness.trainedDays },
+        finance: {
+          expenses: Array.isArray(raw.finance?.expenses) ? raw.finance.expenses : def.finance.expenses,
+          bills: Array.isArray(raw.finance?.bills) ? raw.finance.bills : def.finance.bills,
+          income: Array.isArray(raw.finance?.income) ? raw.finance.income : def.finance.income,
+        },
+      };
+    }
+
+    let state = (() => {
+      try { const r = localStorage.getItem(STORAGE_KEY); if (r) return normalizeState(JSON.parse(r)); } catch (e) {}
+      return createDefaultState();
+    })();
+    const ui = { finType: 'Need', finCat: 'Food', finFilter: 'All', drag: null, reviewPeriod: 'weekly' };
+
+    function save(fromRemote = false) {
+      if (!fromRemote) state._meta = { updatedAt: Date.now(), deviceId: DEVICE_ID };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!fromRemote) scheduleCloudPush();
+    }
+
+    /* === 4. SOUND, CONFETTI & ZERO-FLASH IN-PLACE CHECK-OFF === */
+    let audioCtx = null;
+    function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+    function playChime(freq = 587.33) {
+      try {
+        const ctx = getAudioCtx(), now = ctx.currentTime;
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.001, now); g.gain.exponentialRampToValueAtTime(0.08, now + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.48);
+      } catch (e) {}
+    }
+    function burstConfetti(el) {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const cols = ['#6B8E78', '#D4846A', '#CFA15A', '#7A8FA3', '#9887B8'];
+      for (let i = 0; i < 8; i++) {
+        const bit = document.createElement('div');
+        bit.className = 'confetti-bit';
+        bit.style.left = cx + 'px'; bit.style.top = cy + 'px';
+        bit.style.background = cols[i % cols.length];
+        document.body.appendChild(bit);
+        const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+        const dist = 18 + Math.random() * 20;
+        bit.animate([
+          { transform: 'translate(0,0) scale(1)', opacity: 1 },
+          { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist}px) scale(0.2)`, opacity: 0 }
+        ], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => bit.remove();
+      }
+    }
+
+    function applyCheckInPlace(btnEl, isDone) {
+      if (!btnEl) return;
+      btnEl.classList.toggle('checked', isDone);
+      const row = btnEl.closest('.zen-row');
+      if (row) row.classList.toggle('is-done', isDone);
+      if (isDone) { playChime(); burstConfetti(btnEl); }
+      updateLiveMetricsInPlace();
+    }
+
+    /* === 5. UNDO TOAST === */
+    let undoSnap = null, toastTimer = null;
+    function captureUndo() { undoSnap = JSON.parse(JSON.stringify(state)); }
+    function performUndo() {
+      if (!undoSnap) return;
+      state = undoSnap; undoSnap = null;
+      save(); applyTheme(); renderApp(); showToast('Undone');
+    }
+    function showToast(msg, allowUndo = false) {
+      const host = document.getElementById('toast-host');
+      if (!host) return;
+      clearTimeout(toastTimer);
+      host.innerHTML = `<div class="toast"><span>${esc(msg)}</span>${allowUndo ? `<button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:inherit;border:none;" onclick="performUndo()">Undo</button>` : ''}</div>`;
+      toastTimer = setTimeout(() => { host.innerHTML = ''; if (allowUndo) undoSnap = null; }, allowUndo ? 5500 : 2800);
+    }
+
+    /* === 6. STATS, STREAKS & ZEN CAIRN === */
+    function getDayStats(iso) {
+      const lowBat = !!state.settings.lowBattery;
+      const work = state.workTasks.filter(t => occursOnDate(t, iso));
+      let workUnits = 0, workDoneUnits = 0;
+      work.forEach(t => {
+        const done = isDoneOn(t, iso);
+        if (done) { workUnits += 1; workDoneUnits += 1; }
+        else if (t.steps && t.steps.length) {
+          const sd = t.steps.filter(s => s.done).length;
+          workUnits += 1; workDoneUnits += (sd / t.steps.length) * 0.7;
+        } else { workUnits += 1; }
+      });
+      const workTarget = lowBat ? Math.max(1, Math.ceil(workUnits * 0.5)) : workUnits;
+      const workPct = workTarget > 0 ? Math.min(100, Math.round((workDoneUnits / workTarget) * 100)) : 0;
+
+      const fit = state.fitness.sessions.filter(s => occursOnDate(s, iso));
+      const fitDone = fit.filter(s => isDoneOn(s, iso)).length;
+      const fitPct = fit.length ? Math.round((fitDone / fit.length) * 100) : 0;
+
+      const allSC = [...state.selfCareRoutines.morning, ...state.selfCareRoutines.night, ...state.selfCareRoutines.hair];
+      const scLog = state.selfCareLogs[iso] || {};
+      const scDone = allSC.filter(s => scLog[s.id]).length;
+      const scTarget = lowBat ? Math.max(1, Math.ceil(allSC.length * 0.5)) : allSC.length;
+      const scPct = scTarget ? Math.min(100, Math.round((scDone / scTarget) * 100)) : 0;
+
+      const sched = state.schedule[iso] || [];
+      const schedDone = sched.filter(s => s.done).length;
+
+      const total = workTarget + fit.length + scTarget + sched.length;
+      const done = workDoneUnits + fitDone + scDone + schedDone;
+      const overallPct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+      return { workTotal: work.length, workDone: work.filter(t => isDoneOn(t, iso)).length, workPct, fitTotal: fit.length, fitDone, fitPct, scTotal: allSC.length, scDone, scPct, schedTotal: sched.length, schedDone, overallPct };
+    }
+
+    function getStreak() {
+      let s = 0;
+      for (let i = 0; i < 60; i++) {
+        const d = addDays(todayKey, -i);
+        if (getDayStats(d).overallPct >= 20 || (state.trackers[d]?.water > 0)) s++;
+        else if (i > 0) break;
+      }
+      return s;
+    }
+
+    function renderZenCairnSVG(pct, streak = 0, mini = false) {
+      const w = mini ? 42 : 144, h = mini ? 40 : 122;
+      const stones = [
+        { min: 1, cy: 96, rx: 48, ry: 14, c: 'var(--accent-1)' },
+        { min: 25, cy: 76, rx: 37, ry: 12, c: 'var(--accent-2)' },
+        { min: 50, cy: 58, rx: 27, ry: 10, c: 'var(--accent-4)' },
+        { min: 75, cy: 42, rx: 19, ry: 8.2, c: 'var(--accent-3)' },
+        { min: 92, cy: 28, rx: 12, ry: 6.2, c: 'var(--accent-5)' },
+      ];
+      return `<svg class="zen-cairn-svg" width="${w}" height="${h}" viewBox="0 0 144 122" fill="none" style="display:block;margin:0 auto;">
+        ${streak >= 14 && !mini ? `<circle cx="30" cy="36" r="2.2" fill="var(--accent-4)" opacity="0.7"/><circle cx="114" cy="48" r="1.8" fill="var(--accent-4)" opacity="0.6"/><circle cx="106" cy="24" r="1.6" fill="var(--accent-1)" opacity="0.6"/>` : ''}
+        <ellipse cx="72" cy="107" rx="48" ry="7.5" fill="currentColor" opacity="0.08"/>
+        ${stones.map((st, idx) => `<g class="cairn-stone" data-min="${st.min}" style="opacity:${pct >= st.min ? 1 : 0.14};transition:opacity .35s ease;">
+          <ellipse cx="72" cy="${st.cy}" rx="${st.rx}" ry="${st.ry}" fill="${st.c}"/>
+          ${streak >= 7 ? `<ellipse cx="${72 - st.rx * 0.25}" cy="${st.cy - st.ry * 0.3}" rx="${st.rx * 0.28}" ry="${st.ry * 0.22}" fill="#fff" opacity="0.28"/>` : ''}
+        </g>`).join('')}
+        ${streak >= 3 && !mini ? `<path d="M106 90 Q114 80 119 84 Q114 92 106 90 Z" fill="var(--accent-1)" opacity="${pct >= 25 ? 0.9 : 0.2}"/>` : ''}
+      </svg>`;
+    }
+
+    function updateLiveMetricsInPlace() {
+      const iso = state.settings.activeDate;
+      const st = getDayStats(iso);
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const setW = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = pct + '%'; };
+      setTxt('hero-overall-pct', st.overallPct + '%');
+      setTxt('hero-work-ratio', `${st.workDone}/${st.workTotal}`);
+      setTxt('hero-fit-ratio', `${st.fitDone}/${st.fitTotal}`);
+      setTxt('hero-sc-ratio', `${st.scDone}/${st.scTotal}`);
+      setTxt('hero-sched-ratio', `${st.schedDone}/${st.schedTotal}`);
+      setTxt('cat-work-pct', st.workPct + '%'); setW('cat-work-bar', st.workPct);
+      setTxt('cat-fit-pct', st.fitPct + '%'); setW('cat-fit-bar', st.fitPct);
+      setTxt('cat-sc-pct', st.scPct + '%'); setW('cat-sc-bar', st.scPct);
+      document.querySelectorAll('.cairn-stone').forEach(g => {
+        const min = Number(g.dataset.min) || 1;
+        g.style.opacity = st.overallPct >= min ? '1' : '0.14';
+      });
+      updateWorkCapacityInPlace();
+      updateFinanceSummaryInPlace();
+    }
+
+    function updateWorkCapacityInPlace() {
+      const bar = document.getElementById('work-cap-fill');
+      const lbl = document.getElementById('work-cap-label');
+      if (!bar || !lbl) return;
+      const iso = state.settings.activeDate;
+      const tasks = state.workTasks.filter(t => occursOnDate(t, iso) && !isDoneOn(t, iso));
+      const est = tasks.reduce((a, b) => a + (Number(b.estMins) || 0), 0);
+      const cap = state.settings.lowBattery ? Math.round((state.settings.dailyCapacityMins || 360) * 0.5) : (state.settings.dailyCapacityMins || 360);
+      const pct = Math.min(100, Math.round((est / Math.max(1, cap)) * 100));
+      bar.style.width = pct + '%';
+      bar.style.background = est > cap ? 'var(--accent-4)' : 'var(--accent-1)';
+      lbl.textContent = `${fmtMins(est)} / ${fmtMins(cap)} ${est > cap ? '· Overbooked' : '· Balanced'}`;
+    }
+
+    function updateFinanceSummaryInPlace() {
+      const spendEl = document.getElementById('fin-total-spend');
+      if (!spendEl) return;
+      const ym = state.settings.financeMonth;
+      const exps = state.finance.expenses.filter(e => e.month === ym);
+      const inc = state.finance.income.filter(i => i.month === ym).reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const billsTotal = state.finance.bills.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const billsPaid = state.finance.bills.filter(b => b.paidMonths && b.paidMonths[ym]).reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const spend = exps.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const left = inc - billsTotal - spend;
+      spendEl.textContent = fmtMoney(spend);
+      const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      s('fin-sum-inc', fmtMoney(inc));
+      s('fin-sum-bills', `${fmtMoney(billsPaid)} / ${fmtMoney(billsTotal)}`);
+      s('fin-sum-spend', fmtMoney(spend));
+      s('fin-sum-left', fmtMoney(left));
+    }
+
+    /* === 7. THEME, PALETTE & NAVIGATION === */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-palette', state.settings.palette || 'kyoto');
+      document.documentElement.setAttribute('data-mode', state.settings.mode || 'light');
+      const tb = document.getElementById('theme-btn');
+      if (tb) tb.innerHTML = state.settings.mode === 'dark' ? ICONS.sun : ICONS.moon;
+      const mt = document.getElementById('meta-theme-color');
+      if (mt) { const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-app').trim(); if (bg) mt.setAttribute('content', bg); }
+    }
+    function toggleMode() { state.settings.mode = state.settings.mode === 'dark' ? 'light' : 'dark'; save(); applyTheme(); }
+    function cyclePalette() {
+      const idx = PALETTES.indexOf(state.settings.palette || 'kyoto');
+      state.settings.palette = PALETTES[(idx + 1) % PALETTES.length];
+      save(); applyTheme(); showToast(`Palette: ${state.settings.palette}`);
+    }
+    function setPalette(p) { state.settings.palette = p; save(); applyTheme(); }
+    function setActiveTab(tab) { state.settings.activeTab = tab; save(); closeMoreDropdown(); closeDrawer(); renderApp(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function setActiveDate(iso) { state.settings.activeDate = iso; save(); renderApp(); }
+    function applyBuffet(preset) {
+      state.settings.buffetPreset = preset;
+      ALL_TABS.forEach(t => { state.settings.visibleTabs[t.id] = preset === 'full' ? true : t.core; });
+      if (!state.settings.visibleTabs[state.settings.activeTab]) state.settings.activeTab = 'today';
+      save(); renderApp();
+    }
+
+    function renderNavigation() {
+      const active = state.settings.activeTab || 'today';
+      const vis = state.settings.visibleTabs || {};
+      const desktop = document.getElementById('desktop-tab-bar');
+      if (desktop) {
+        desktop.innerHTML = ALL_TABS.filter(t => t.core || vis[t.id]).map(t =>
+          `<button type="button" class="tab-btn ${active === t.id ? 'active' : ''}" onclick="setActiveTab('${t.id}')">${t.label}</button>`
+        ).join('') + `<button type="button" class="tab-btn" style="color:var(--accent-1);" onclick="openBuffetModal()" title="Customize Modules">+ Tabs</button>`;
+      }
+      const mob = document.getElementById('mobile-nav');
+      if (mob) {
+        const items = [['today', 'Today'], ['work', 'Work'], ['parking', 'Park'], ['calendar', 'Calendar']];
+        mob.innerHTML = items.map(([id, lbl]) => `<button type="button" class="mobile-nav-btn ${active === id ? 'active' : ''}" onclick="setActiveTab('${id}')"><span>${lbl}</span></button>`).join('') +
+          `<button type="button" class="mobile-nav-btn ${!items.some(x => x[0] === active) ? 'active' : ''}" onclick="openMobileDrawer()"><span>More</span></button>`;
+      }
+      const dd = document.getElementById('more-dropdown');
+      if (dd) {
+        dd.innerHTML = `
+          <button type="button" class="btn btn-sm" style="width:100%;justify-content:space-between;border:none;border-radius:11px;" onclick="closeMoreDropdown();openBuffetModal()"><span>Customize Modules</span><span>→</span></button>
+          <button type="button" class="btn btn-sm" style="width:100%;justify-content:space-between;border:none;border-radius:11px;" onclick="closeMoreDropdown();openCloudModal()"><span>Cloud Sync &amp; PWA</span><span style="color:var(--accent-1);">${getCloudShortLabel()}</span></button>
+          <button type="button" class="btn btn-sm" style="width:100%;justify-content:space-between;border:none;border-radius:11px;" onclick="closeMoreDropdown();openReviewModal()"><span>✦ Weekly / Monthly Review</span><span>View</span></button>
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;"/>
+          <button type="button" class="btn btn-sm" style="width:100%;justify-content:flex-start;border:none;border-radius:11px;" onclick="closeMoreDropdown();exportJSON()">Export JSON Backup</button>
+          <button type="button" class="btn btn-sm" style="width:100%;justify-content:flex-start;border:none;border-radius:11px;" onclick="closeMoreDropdown();document.getElementById('json-import-input').click()">Import JSON Backup</button>
+          <button type="button" class="btn btn-sm" style="width:100%;justify-content:flex-start;border:none;border-radius:11px;color:var(--accent-2);" onclick="closeMoreDropdown();resetSampleData()">Reset Sample Data</button>
+        `;
+      }
+    }
+    function toggleMoreDropdown(e) { e.stopPropagation(); document.getElementById('more-dropdown')?.classList.toggle('open'); }
+    function closeMoreDropdown() { document.getElementById('more-dropdown')?.classList.remove('open'); }
+    document.addEventListener('click', closeMoreDropdown);
+
+    function openMobileDrawer() {
+      const root = document.getElementById('drawer-overlay');
+      root.innerHTML = `<div class="drawer-sheet stack">
+        <div style="width:38px;height:4px;border-radius:99px;background:var(--border-strong);margin:0 auto 4px;"></div>
+        <div class="grid-3" style="grid-template-columns:repeat(3,1fr);gap:8px;">
+          ${ALL_TABS.map(t => `<button type="button" class="btn btn-sm ${state.settings.activeTab === t.id ? 'btn-primary' : ''}" onclick="setActiveTab('${t.id}')">${t.label}</button>`).join('')}
+        </div>
+        <div class="row" style="gap:6px;">
+          ${PALETTES.map(p => `<button type="button" class="btn btn-sm ${state.settings.palette === p ? 'btn-primary' : ''}" style="flex:1;text-transform:capitalize;" onclick="setPalette('${p}');openMobileDrawer()">${p}</button>`).join('')}
+        </div>
+        <div class="row" style="gap:8px;">
+          <button type="button" class="btn btn-sm ${state.settings.buffetPreset === 'calm' ? 'btn-primary' : ''}" style="flex:1;" onclick="applyBuffet('calm');openMobileDrawer()">Calm Focus</button>
+          <button type="button" class="btn btn-sm ${state.settings.buffetPreset === 'full' ? 'btn-primary' : ''}" style="flex:1;" onclick="applyBuffet('full');openMobileDrawer()">Full Suite</button>
+          <button type="button" class="btn btn-sm" style="flex:1;" onclick="closeDrawer();openReviewModal()">Review</button>
+        </div>
+        <button type="button" class="btn btn-sm" style="width:100%;justify-content:space-between;padding:10px 14px;" onclick="closeDrawer();openCloudModal()">
+          <span class="row" style="gap:8px;">${ICONS.cloud}<span>Cloud Sync &amp; PWA Hosting</span></span>
+          <span class="pill font-mono">${getCloudShortLabel()}</span>
+        </button>
+        <div class="row" style="gap:8px;">
+          <button type="button" class="btn btn-sm" style="flex:1;" onclick="closeDrawer();openSearchModal()">Search</button>
+          <button type="button" class="btn btn-sm" style="flex:1;" onclick="closeDrawer();exportJSON()">Export</button>
+          <button type="button" class="btn btn-sm" style="flex:1;" onclick="closeDrawer();document.getElementById('json-import-input').click()">Import</button>
+        </div>
+      </div>`;
+      root.classList.add('open');
+    }
+    function closeDrawer() { document.getElementById('drawer-overlay')?.classList.remove('open'); }
+    function openModalHTML(html) { const o = document.getElementById('modal-overlay'); o.innerHTML = html; o.classList.add('open'); }
+    function closeModal() { cloud.modalOpen = false; document.getElementById('modal-overlay')?.classList.remove('open'); }
+
+    /* === 8. TAB 1: TODAY === */
+    function renderTodayTab() {
+      const iso = state.settings.activeDate;
+      const st = getDayStats(iso);
+      const streak = getStreak();
+      const ws = getSunWeekStart(iso);
+      const weekDays = Array.from({ length: 7 }, (_, i) => addDays(ws, i));
+      const work = state.workTasks.filter(t => occursOnDate(t, iso));
+      const pinned = work.filter(t => t.pin && t.pin !== 'none');
+      const unsched = work.filter(t => !isDoneOn(t, iso));
+      const sched = state.schedule[iso] || [];
+      const tr = state.trackers[iso] || { items: [{ id: 'tr1', name: 'Supplements', done: false }, { id: 'tr2', name: 'Read 15 min', done: false }, { id: 'tr3', name: 'Meditate 5 min', done: false }], water: 0, mood: 'Calm' };
+      const upcoming = state.calendarEvents.filter(e => e.date >= todayKey).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
+      const garden = Array.from({ length: 7 }, (_, i) => addDays(todayKey, i - 6));
+
+      return `<div class="stack" style="gap:18px;">
+        <!-- HERO CARD -->
+        <section class="card">
+          <div class="row-between wrap" style="margin-bottom:14px;">
+            <div class="row wrap" style="gap:8px;">
+              <span class="pill font-mono">${formatShortDate(iso)} · W${getWeekNumber(iso)}</span>
+              <span class="pill pill-steady">Streak ${streak}d</span>
+              <button type="button" class="btn btn-sm ${state.settings.lowBattery ? 'btn-accent' : ''}" onclick="state.settings.lowBattery=!state.settings.lowBattery;save();renderApp()">
+                ${state.settings.lowBattery ? 'Low-Battery Day: ON' : 'Low-Battery Day'}
+              </button>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn btn-sm ${state.settings.heroView !== 'garden' ? 'btn-primary' : ''}" onclick="state.settings.heroView='stack';save();renderApp()">Stack</button>
+              <button type="button" class="btn btn-sm ${state.settings.heroView === 'garden' ? 'btn-primary' : ''}" onclick="state.settings.heroView='garden';save();renderApp()">7-Day Garden</button>
+            </div>
+          </div>
+          ${state.settings.heroView === 'garden' ? `
+            <div class="card-subtle" style="background:repeating-linear-gradient(0deg, var(--bg-subtle), var(--bg-subtle) 6px, var(--border) 7px);">
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;">
+                ${garden.map(g => {
+                  const gs = getDayStats(g);
+                  return `<button type="button" onclick="setActiveDate('${g}')" style="border:none;background:${g === iso ? 'var(--bg-card)' : 'transparent'};border-radius:14px;padding:8px 4px;cursor:pointer;color:var(--ink);">
+                    ${renderZenCairnSVG(gs.overallPct, streak, true)}
+                    <div style="font-size:11px;font-weight:600;margin-top:4px;">${parseLocalDate(g).toLocaleDateString('en-US', { weekday: 'short' })}</div>
+                    <div class="font-mono" style="font-size:10px;color:var(--ink-muted);">${gs.overallPct}%</div>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="grid-3" style="align-items:center;">
+              <div>
+                <h1 class="font-serif" style="font-size:34px;font-weight:500;margin:0;">${formatDayName(iso)}</h1>
+                <p style="margin:4px 0 0;color:var(--ink-muted);font-size:13px;">${state.settings.lowBattery ? 'Gentle pace active — half targets protect your streak.' : 'Calm focus. One stone at a time.'}</p>
+              </div>
+              <div>${renderZenCairnSVG(st.overallPct, streak, false)}</div>
+              <div style="text-align:right;">
+                <div id="hero-overall-pct" class="font-serif tabular" style="font-size:48px;font-weight:500;line-height:1;">${st.overallPct}%</div>
+                <div class="grid-2" style="gap:6px 14px;margin-top:12px;font-size:12px;color:var(--ink-muted);max-width:210px;margin-left:auto;">
+                  <div class="row-between"><span>Work</span><b id="hero-work-ratio" class="font-mono" style="color:var(--ink);">${st.workDone}/${st.workTotal}</b></div>
+                  <div class="row-between"><span>Fitness</span><b id="hero-fit-ratio" class="font-mono" style="color:var(--ink);">${st.fitDone}/${st.fitTotal}</b></div>
+                  <div class="row-between"><span>Self Care</span><b id="hero-sc-ratio" class="font-mono" style="color:var(--ink);">${st.scDone}/${st.scTotal}</b></div>
+                  <div class="row-between"><span>Schedule</span><b id="hero-sched-ratio" class="font-mono" style="color:var(--ink);">${st.schedDone}/${st.schedTotal}</b></div>
+                </div>
+              </div>
+            </div>
+          `}
+        </section>
+
+        <!-- SUN-SAT WEEKLY STRIP -->
+        <section class="card" style="padding:14px 16px;">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="row" style="gap:8px;">
+              <button type="button" class="btn btn-icon btn-sm" onclick="setActiveDate('${addDays(iso, -7)}')">&lsaquo;</button>
+              <span style="font-size:13px;font-weight:600;">${formatShortDate(weekDays[0])} – ${formatShortDate(weekDays[6])}</span>
+              <button type="button" class="btn btn-icon btn-sm" onclick="setActiveDate('${addDays(iso, 7)}')">&rsaquo;</button>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="setActiveDate('${todayKey}')">Today</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">
+            ${weekDays.map(d => {
+              const sel = d === iso, ds = getDayStats(d);
+              return `<button type="button" onclick="setActiveDate('${d}')" style="border:1px solid ${sel ? 'var(--ink)' : 'var(--border)'};background:${sel ? 'var(--ink)' : 'var(--bg-subtle)'};color:${sel ? 'var(--bg-card)' : 'var(--ink)'};border-radius:16px;padding:9px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <span style="font-size:10.5px;opacity:0.75;">${parseLocalDate(d).toLocaleDateString('en-US', { weekday: 'short' })}</span>
+                <span class="font-mono" style="font-size:14px;font-weight:600;">${parseLocalDate(d).getDate()}</span>
+                <span style="width:22px;height:3px;border-radius:99px;background:${sel ? 'rgba(255,255,255,0.25)' : 'var(--border-strong)'};overflow:hidden;"><span style="display:block;height:100%;width:${ds.overallPct}%;background:var(--accent-1);"></span></span>
+              </button>`;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- BIG 1 + SUPPORT 2 FOCUS CARD -->
+        <section class="card">
+          <div class="row-between wrap" style="margin-bottom:12px;">
+            <div>
+              <h2 class="font-serif" style="font-size:20px;font-weight:500;margin:0;">Big 1 + Support 2</h2>
+              <span style="font-size:12px;color:var(--ink-muted);">Lock in your needle-mover before opening the backlog.</span>
+            </div>
+            <div class="row wrap" style="gap:8px;">
+              <button type="button" class="btn btn-sm" onclick="openPickOneModal()">${ICONS.spark} Pick One For Me</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openNowView()">${ICONS.play} Launch Now View</button>
+            </div>
+          </div>
+          <div class="stack" style="gap:8px;">
+            ${pinned.length ? pinned.map(t => {
+              const done = isDoneOn(t, iso);
+              return `<div class="zen-row card-subtle row-between ${done ? 'is-done' : ''}">
+                <div class="row" style="min-width:0;">
+                  <button type="button" class="zen-check ${done ? 'checked' : ''}" onclick="toggleWorkTask('${t.id}','${iso}',this)">${ICONS.check}</button>
+                  <div style="min-width:0;">
+                    <div class="zen-item-text" style="font-weight:600;font-size:13.5px;">${esc(t.title)}</div>
+                    <div class="row wrap" style="gap:6px;margin-top:3px;">
+                      <span class="pill ${t.pin === 'big1' ? 'pill-high' : 'pill-steady'}">${t.pin === 'big1' ? 'Big 1' : 'Support'}</span>
+                      <span class="pill">${t.energy}</span>
+                      <span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${t.estMins}m</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-icon btn-sm" onclick="openNowView('${t.id}')" title="Focus on this task">${ICONS.play}</button>
+              </div>`;
+            }).join('') : `<p style="font-size:12.5px;color:var(--ink-muted);margin:0;">Pin tasks in Work as Big 1 or Support 2 to highlight them here.</p>`}
+          </div>
+        </section>
+
+        <!-- 3-COLUMN CATEGORY PROGRESS -->
+        <section class="grid-3">
+          <div class="card">
+            <div class="row-between" style="margin-bottom:8px;"><b style="cursor:pointer;" onclick="setActiveTab('work')">Work</b><span id="cat-work-pct" class="font-mono" style="color:var(--accent-4);font-weight:600;">${st.workPct}%</span></div>
+            <div class="progress-track" style="margin-bottom:10px;"><div id="cat-work-bar" class="progress-fill" style="width:${st.workPct}%;background:var(--accent-4);"></div></div>
+            <div class="stack" style="gap:6px;">
+              ${work.slice(0, 3).map(t => {
+                const done = isDoneOn(t, iso);
+                return `<div class="zen-row row-between ${done ? 'is-done' : ''}" style="font-size:12.5px;">
+                  <div class="row" style="min-width:0;"><button type="button" class="zen-check ${done ? 'checked' : ''}" onclick="toggleWorkTask('${t.id}','${iso}',this)">${ICONS.check}</button><span class="zen-item-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(t.title)}</span></div>
+                  <span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${t.estMins}m</span>
+                </div>`;
+              }).join('') || `<span style="font-size:12px;color:var(--ink-muted);">No tasks today.</span>`}
+            </div>
+          </div>
+          <div class="card">
+            <div class="row-between" style="margin-bottom:8px;"><b style="cursor:pointer;" onclick="setActiveTab('fitness')">Fitness</b><span id="cat-fit-pct" class="font-mono" style="color:var(--accent-1);font-weight:600;">${st.fitPct}%</span></div>
+            <div class="progress-track" style="margin-bottom:10px;"><div id="cat-fit-bar" class="progress-fill" style="width:${st.fitPct}%;background:var(--accent-1);"></div></div>
+            <div class="stack" style="gap:6px;">
+              ${state.fitness.sessions.filter(s => occursOnDate(s, iso)).map(s => {
+                const done = isDoneOn(s, iso);
+                return `<div class="zen-row row-between ${done ? 'is-done' : ''}" style="font-size:12.5px;">
+                  <div class="row"><button type="button" class="zen-check ${done ? 'checked' : ''}" onclick="toggleFitness('${s.id}','${iso}',this)">${ICONS.check}</button><span class="zen-item-text">${esc(s.title)}</span></div>
+                  <span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${s.duration}m</span>
+                </div>`;
+              }).join('') || `<span style="font-size:12px;color:var(--ink-muted);">Rest day.</span>`}
+            </div>
+          </div>
+          <div class="card">
+            <div class="row-between" style="margin-bottom:8px;"><b style="cursor:pointer;" onclick="setActiveTab('selfcare')">Self Care</b><span id="cat-sc-pct" class="font-mono" style="color:var(--accent-2);font-weight:600;">${st.scPct}%</span></div>
+            <div class="progress-track" style="margin-bottom:10px;"><div id="cat-sc-bar" class="progress-fill" style="width:${st.scPct}%;background:var(--accent-2);"></div></div>
+            <div class="row-between" style="font-size:12px;color:var(--ink-muted);">
+              <span>Completed steps</span><b class="font-mono" style="color:var(--ink);">${st.scDone}/${st.scTotal}</b>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOWER BENTO GRID -->
+        <section class="grid-12">
+          <!-- Daily Schedule -->
+          <div class="card col-5">
+            <div class="row-between" style="margin-bottom:12px;">
+              <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Daily Schedule</h2>
+              <button type="button" class="btn btn-sm" onclick="openAddScheduleModal('${iso}')">+ Block</button>
+            </div>
+            ${unsched.length ? `<div class="card-subtle" style="margin-bottom:10px;padding:9px 11px;">
+              <div style="font-size:10.5px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">DRAG WORK ONTO A TIME SLOT</div>
+              <div class="row wrap" style="gap:6px;">
+                ${unsched.slice(0, 4).map(t => `<span draggable="true" ondragstart="ui.drag={type:'work',id:'${t.id}'}" class="pill" style="cursor:grab;background:var(--bg-card);border:1px solid var(--border);">${esc(t.title)}</span>`).join('')}
+              </div>
+            </div>` : ''}
+            <div class="stack" style="gap:6px;">
+              ${sched.map((b, idx) => `<div class="zen-row row-between card-subtle ${b.done ? 'is-done' : ''}" style="padding:9px 11px;"
+                ondragover="event.preventDefault();this.classList.add('drop-active')"
+                ondragleave="this.classList.remove('drop-active')"
+                ondrop="onScheduleDrop(event,'${iso}',${idx})">
+                <div class="row" style="min-width:0;">
+                  <span class="font-mono" style="font-size:11px;color:var(--ink-muted);width:60px;flex-shrink:0;">${esc(b.time)}</span>
+                  <button type="button" class="zen-check ${b.done ? 'checked' : ''}" onclick="toggleSchedule('${iso}','${b.id}',this)">${ICONS.check}</button>
+                  <span class="zen-item-text" style="font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(b.title)}</span>
+                </div>
+                <div class="row" style="gap:4px;">
+                  <button type="button" class="btn btn-icon btn-sm" onclick="openNowView(null,'${esc(b.title).replace(/'/g, "\\'")}')" title="Focus">${ICONS.play}</button>
+                  <button type="button" class="btn btn-icon btn-sm" onclick="deleteSchedule('${iso}','${b.id}')" title="Delete">${ICONS.trash}</button>
+                </div>
+              </div>`).join('') || `<p style="font-size:12.5px;color:var(--ink-muted);">No blocks scheduled yet.</p>`}
+            </div>
+          </div>
+
+          <!-- Trackers & Mood -->
+          <div class="card col-3 stack">
+            <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Trackers</h2>
+            <div class="stack" style="gap:7px;">
+              ${tr.items.map(it => `<div class="zen-row row ${it.done ? 'is-done' : ''}">
+                <button type="button" class="zen-check ${it.done ? 'checked' : ''}" onclick="toggleTracker('${iso}','${it.id}',this)">${ICONS.check}</button>
+                <span class="zen-item-text" style="font-size:13px;">${esc(it.name)}</span>
+              </div>`).join('')}
+            </div>
+            <div class="card-subtle">
+              <div class="row-between" style="font-size:12px;margin-bottom:6px;"><b>Water</b><span id="water-val" class="font-mono">${tr.water}/8</span></div>
+              <div class="row" style="gap:4px;">
+                ${Array.from({ length: 8 }, (_, i) => `<button type="button" onclick="setWater('${iso}',${i + 1 === tr.water ? i : i + 1})" style="flex:1;height:18px;border:none;border-radius:6px;cursor:pointer;background:${i < tr.water ? 'var(--accent-3)' : 'var(--border-strong)'};"></button>`).join('')}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--ink-muted);margin-bottom:6px;">Mood</div>
+              <div class="row wrap" style="gap:5px;">
+                ${['Calm', 'Focused', 'Happy', 'Tired', 'Wired'].map(m => `<button type="button" class="btn btn-sm ${tr.mood === m ? 'btn-primary' : ''}" onclick="setMood('${iso}','${m}')">${m}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Coming Up, Habits, Dopamine Menu -->
+          <div class="col-4 stack">
+            <div class="card">
+              <div class="row-between" style="margin-bottom:10px;"><h2 class="font-serif" style="font-size:18px;font-weight:500;margin:0;">Coming Up</h2><button type="button" class="btn btn-sm" onclick="setActiveTab('calendar')">Calendar</button></div>
+              <div class="stack" style="gap:6px;">
+                ${upcoming.map(e => `<div class="row-between card-subtle" style="padding:8px 11px;font-size:12.5px;"><span>${esc(e.title)}</span><span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${formatShortDate(e.date)}</span></div>`).join('') || `<span style="font-size:12px;color:var(--ink-muted);">Nothing upcoming.</span>`}
+              </div>
+            </div>
+            <div class="card">
+              <div class="row-between" style="margin-bottom:10px;"><h2 class="font-serif" style="font-size:18px;font-weight:500;margin:0;">Habits</h2><span class="font-mono" style="font-size:10px;color:var(--ink-muted);">M T W T F S S</span></div>
+              <div class="stack" style="gap:8px;">
+                ${state.habits.map(h => `<div class="row-between" style="font-size:12.5px;">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(h.name)}</span>
+                  <div class="row" style="gap:4px;">${h.days.map((d, i) => `<button type="button" onclick="toggleHabit('${h.id}',${i},this)" style="width:15px;height:15px;border-radius:50%;border:none;cursor:pointer;background:${d ? 'var(--accent-1)' : 'var(--bg-subtle)'};"></button>`).join('')}</div>
+                </div>`).join('')}
+              </div>
+            </div>
+            <div class="card">
+              <div class="row-between" style="margin-bottom:8px;"><h2 class="font-serif" style="font-size:18px;font-weight:500;margin:0;">Dopamine Menu</h2><button type="button" class="btn btn-sm" onclick="openAddDopamineModal()">+ Add</button></div>
+              <div class="stack" style="gap:6px;">
+                ${state.dopamineMenu.map(d => `<div class="row-between card-subtle" style="padding:7px 11px;font-size:12px;">
+                  <span>${esc(d.text)}</span><span class="pill font-mono">${esc(d.dur)}</span>
+                </div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    /* === 9. TAB 2: WORK === */
+    function renderWorkTab() {
+      const iso = state.settings.activeDate;
+      const filt = state.settings.workFilter || 'all';
+      const eFilt = state.settings.workEnergy || 'all';
+      let tasks = state.workTasks.filter(t => occursOnDate(t, iso));
+      if (filt === 'active') tasks = tasks.filter(t => !isDoneOn(t, iso));
+      if (filt === 'done') tasks = tasks.filter(t => isDoneOn(t, iso));
+      if (eFilt !== 'all') tasks = tasks.filter(t => t.energy === eFilt);
+
+      const past = state.workTasks.filter(t => (!t.repeat || t.repeat === 'none') && !t.done && t.date < todayKey);
+      const estTotal = state.workTasks.filter(t => occursOnDate(t, iso) && !isDoneOn(t, iso)).reduce((a, b) => a + (Number(b.estMins) || 0), 0);
+      const cap = state.settings.lowBattery ? Math.round((state.settings.dailyCapacityMins || 360) * 0.5) : (state.settings.dailyCapacityMins || 360);
+      const capPct = Math.min(100, Math.round((estTotal / Math.max(1, cap)) * 100));
+      const calTasks = state.workTasks.filter(t => t.estMins > 0 && t.actualMins > 0);
+      const calRatio = calTasks.length ? (calTasks.reduce((a, b) => a + b.actualMins, 0) / calTasks.reduce((a, b) => a + b.estMins, 0)).toFixed(2) : '1.00';
+
+      return `<div class="stack" style="gap:16px;">
+        <div class="row-between wrap">
+          <div class="row" style="gap:8px;">
+            <button type="button" class="btn btn-icon btn-sm" onclick="setActiveDate('${addDays(iso, -1)}')">&lsaquo;</button>
+            <h1 class="font-serif" style="font-size:24px;font-weight:500;margin:0;">${formatFullDate(iso)}</h1>
+            <button type="button" class="btn btn-icon btn-sm" onclick="setActiveDate('${addDays(iso, 1)}')">&rsaquo;</button>
+            <button type="button" class="btn btn-sm" onclick="setActiveDate('${todayKey}')">Today</button>
+          </div>
+          <div class="row wrap" style="gap:6px;">
+            ${['all', 'active', 'done'].map(f => `<button type="button" class="btn btn-sm ${filt === f ? 'btn-primary' : ''}" style="text-transform:capitalize;" onclick="state.settings.workFilter='${f}';save();renderApp()">${f}</button>`).join('')}
+            ${['all', 'Deep', 'Steady', 'Low Battery'].map(e => `<button type="button" class="btn btn-sm ${eFilt === e ? 'btn-accent' : ''}" onclick="state.settings.workEnergy='${e}';save();renderApp()">${e === 'all' ? 'All Energy' : e}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- CAPACITY BAR & CALIBRATION -->
+        <div class="card" style="padding:15px 18px;">
+          <div class="row-between wrap" style="margin-bottom:8px;">
+            <span style="font-size:12.5px;font-weight:600;">Daily Focus Capacity</span>
+            <div class="row" style="gap:10px;">
+              <span id="work-cap-label" class="font-mono" style="font-size:12px;color:var(--ink-muted);">${fmtMins(estTotal)} / ${fmtMins(cap)} ${estTotal > cap ? '· Overbooked' : '· Balanced'}</span>
+              <span class="pill font-mono" title="Actual vs Estimated time ratio">Est vs Actual: ${calRatio}x</span>
+            </div>
+          </div>
+          <div class="progress-track"><div id="work-cap-fill" class="progress-fill" style="width:${capPct}%;background:${estTotal > cap ? 'var(--accent-4)' : 'var(--accent-1)'};"></div></div>
+        </div>
+
+        ${past.length ? `<div class="card-subtle row-between wrap" style="border-left:3px solid var(--accent-4);">
+          <div><b style="font-size:13px;">${past.length} unfinished task${past.length > 1 ? 's' : ''} from earlier days</b><div style="font-size:12px;color:var(--ink-muted);">Zero guilt — move them to Today or sweep to Parking Lot.</div></div>
+          <div class="row" style="gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="moveAllPastToToday()">Move all to Today</button>
+            <button type="button" class="btn btn-sm" onclick="sweepPastToParking()">Fresh Slate → Parking Lot</button>
+          </div>
+        </div>` : ''}
+
+        <!-- ADD WORK FORM -->
+        <form onsubmit="addWorkTask(event)" class="card row wrap" style="gap:8px;padding:14px 16px;">
+          <input name="title" required class="input" style="flex:2;min-width:180px;" placeholder="Add a work task..." />
+          <input name="estMins" type="number" min="5" value="30" class="input font-mono" style="width:76px;" title="Est mins" />
+          <select name="priority" class="select"><option value="Medium">Med</option><option value="High">High</option><option value="Low">Low</option></select>
+          <select name="energy" class="select"><option value="Steady">Steady</option><option value="Deep">Deep</option><option value="Low Battery">Low Battery</option></select>
+          <select name="repeat" class="select"><option value="none">Once</option><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+          <select name="pin" class="select"><option value="none">No pin</option><option value="big1">Big 1</option><option value="sup1">Support 1</option><option value="sup2">Support 2</option></select>
+          <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+        </form>
+
+        <!-- WORK TASK LIST WITH MICRO-STEPS -->
+        <div class="stack" style="gap:10px;">
+          ${tasks.map(t => {
+            const done = isDoneOn(t, iso);
+            const eCls = t.energy === 'Deep' ? 'pill-deep' : t.energy === 'Low Battery' ? 'pill-low' : 'pill-steady';
+            return `<div class="card" style="padding:15px 18px;">
+              <div class="zen-row row-between ${done ? 'is-done' : ''}">
+                <div class="row" style="min-width:0;">
+                  <button type="button" class="zen-check ${done ? 'checked' : ''}" onclick="toggleWorkTask('${t.id}','${iso}',this)">${ICONS.check}</button>
+                  <div style="min-width:0;">
+                    <div class="zen-item-text" style="font-weight:600;font-size:14px;">${esc(t.title)}</div>
+                    <div class="row wrap" style="gap:6px;margin-top:4px;">
+                      <span class="pill ${eCls}">${t.energy}</span>
+                      <span class="pill">${t.priority}</span>
+                      <span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${t.estMins}m${t.actualMins ? ` (act ${t.actualMins}m)` : ''}</span>
+                      ${t.repeat !== 'none' ? `<span class="pill">↻ ${t.repeat}</span>` : ''}
+                      ${t.pin !== 'none' ? `<span class="pill pill-high">${t.pin === 'big1' ? 'Big 1' : 'Support'}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="row" style="gap:5px;">
+                  <button type="button" class="btn btn-sm" onclick="addTwoMinStarter('${t.id}')">+ 2m starter</button>
+                  <button type="button" class="btn btn-icon btn-sm" onclick="openNowView('${t.id}')" title="Now View">${ICONS.play}</button>
+                  <button type="button" class="btn btn-icon btn-sm" onclick="deleteWorkTask('${t.id}')" title="Delete">${ICONS.trash}</button>
+                </div>
+              </div>
+              <div style="margin-top:10px;padding-left:30px;" class="stack">
+                ${(t.steps || []).map(st => `<div class="zen-row row-between ${st.done ? 'is-done' : ''}" style="font-size:12.5px;">
+                  <div class="row"><button type="button" class="zen-check ${st.done ? 'checked' : ''}" style="width:16px;height:16px;" onclick="toggleMicroStep('${t.id}','${st.id}',this)">${ICONS.check}</button><span class="zen-item-text">${esc(st.text)}</span></div>
+                  <button type="button" class="btn btn-icon btn-sm" style="width:22px;height:22px;border:none;" onclick="deleteMicroStep('${t.id}','${st.id}')">${ICONS.trash}</button>
+                </div>`).join('')}
+                <form onsubmit="addMicroStep(event,'${t.id}')" class="row" style="gap:6px;">
+                  <input name="step" required class="input" style="padding:5px 10px;font-size:12px;flex:1;" placeholder="+ Add micro-step..." />
+                  <button type="submit" class="btn btn-sm">Add</button>
+                </form>
+              </div>
+            </div>`;
+          }).join('') || `<div class="card" style="text-align:center;color:var(--ink-muted);padding:28px;">No tasks match this filter.</div>`}
+        </div>
+      </div>`;
+    }
+
+    /* === 10. TAB 3: PARKING LOT === */
+    function renderParkingTab() {
+      return `<div class="stack" style="gap:16px;">
+        <div class="row-between wrap">
+          <div><h1 class="font-serif" style="font-size:26px;font-weight:500;margin:0;">Parking Lot</h1><p style="margin:3px 0 0;font-size:13px;color:var(--ink-muted);">Capture stray sparks in 3 seconds (Alt+B) so they never hijack your focus.</p></div>
+        </div>
+        <form onsubmit="addParkingItem(event)" class="card row wrap" style="gap:8px;padding:14px 16px;">
+          <input name="text" required class="input" style="flex:1;min-width:200px;" placeholder="Brain dump an idea, side quest, or errand..." />
+          <select name="cat" class="select"><option>Idea</option><option>Side Quest</option><option>Errand</option><option>Someday</option></select>
+          <button type="submit" class="btn btn-primary btn-sm">Park It</button>
+        </form>
+        <div class="grid-2">
+          ${state.parkingLot.map(p => `<div class="card row-between" style="padding:14px 16px;">
+            <div>
+              <div style="font-weight:600;font-size:13.5px;">${esc(p.text)}</div>
+              <div class="row" style="gap:6px;margin-top:5px;"><span class="pill">${esc(p.cat)}</span><span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${formatShortDate(p.created)}</span></div>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn btn-sm" onclick="promoteParkingToWork('${p.id}')">→ Today's Work</button>
+              <button type="button" class="btn btn-icon btn-sm" onclick="deleteParkingItem('${p.id}')">${ICONS.trash}</button>
+            </div>
+          </div>`).join('') || `<div class="card" style="color:var(--ink-muted);">Parking Lot is clear.</div>`}
+        </div>
+      </div>`;
+    }
+
+    /* === 11. TAB 4: CALENDAR === */
+    function renderCalendarTab() {
+      const ym = state.settings.calendarMonth || todayKey.slice(0, 7);
+      const [y, m] = ym.split('-').map(Number);
+      const firstDow = new Date(y, m - 1, 1, 12, 0, 0).getDay();
+      const dim = new Date(y, m, 0).getDate();
+      const cells = [];
+      for (let i = 0; i < firstDow; i++) cells.push(null);
+      for (let d = 1; d <= dim; d++) cells.push(`${ym}-${String(d).padStart(2, '0')}`);
+      while (cells.length % 7 !== 0) cells.push(null);
+      const hi = state.monthHighlights[ym] || [];
+      const pCols = { sage: 'background:rgba(107,142,120,0.2);color:var(--accent-1)', sky: 'background:rgba(122,143,163,0.2);color:var(--accent-3)', peach: 'background:rgba(212,132,106,0.2);color:var(--accent-2)', amber: 'background:rgba(207,161,90,0.22);color:var(--accent-4)' };
+
+      return `<div class="stack" style="gap:16px;">
+        <div class="row-between wrap">
+          <div class="row" style="gap:8px;">
+            <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.calendarMonth=shiftMonth('${ym}',-1);save();renderApp()">&lsaquo;</button>
+            <h1 class="font-serif" style="font-size:24px;font-weight:500;margin:0;">${formatMonthYear(ym)}</h1>
+            <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.calendarMonth=shiftMonth('${ym}',1);save();renderApp()">&rsaquo;</button>
+            <button type="button" class="btn btn-sm" onclick="state.settings.calendarMonth='${todayKey.slice(0, 7)}';save();renderApp()">Today</button>
+          </div>
+          <div class="row wrap" style="gap:6px;">
+            <button type="button" class="btn btn-sm" onclick="exportCalendarICS()">Export .ics</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('ics-import-input').click()">Import .ics</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openCalEventModal('${todayKey}')">+ Event</button>
+          </div>
+        </div>
+        <div class="card" style="padding:12px;">
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">
+            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div>${d}</div>`).join('')}
+          </div>
+          <div class="cal-grid">
+            ${cells.map(c => {
+              if (!c) return `<div class="cal-cell empty"></div>`;
+              const dn = parseInt(c.slice(8), 10), isTd = c === todayKey;
+              const evs = state.calendarEvents.filter(e => occursOnDate(e, c));
+              return `<div class="cal-cell" onclick="openCalEventModal('${c}')"
+                ondragover="event.preventDefault();this.classList.add('drop-active')"
+                ondragleave="this.classList.remove('drop-active')"
+                ondrop="onCalDrop(event,'${c}')">
+                <span class="font-mono" style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%;font-size:11.5px;font-weight:600;background:${isTd ? 'var(--ink)' : 'transparent'};color:${isTd ? 'var(--bg-card)' : 'var(--ink)'};">${dn}</span>
+                ${evs.map(e => `<div class="cal-pill" draggable="true" style="${pCols[e.color] || pCols.sage}" onclick="event.stopPropagation();openCalEventModal('${c}','${e.id}')" ondragstart="event.stopPropagation();ui.drag={type:'cal',id:'${e.id}'}">${e.repeat !== 'none' ? '↻ ' : ''}${esc(e.title)}</div>`).join('')}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="row-between wrap" style="margin-bottom:10px;">
+            <h2 class="font-serif" style="font-size:18px;font-weight:500;margin:0;">This Month’s Highlights</h2>
+            <form onsubmit="addHighlight(event,'${ym}')" class="row" style="gap:6px;"><input name="title" required class="input" style="padding:5px 10px;font-size:12px;" placeholder="Add milestone..." /><button type="submit" class="btn btn-primary btn-sm">+</button></form>
+          </div>
+          <div class="grid-3">
+            ${hi.map(h => `<div class="zen-row card-subtle row-between ${h.done ? 'is-done' : ''}">
+              <div class="row"><button type="button" class="zen-check ${h.done ? 'checked' : ''}" onclick="toggleHighlight('${ym}','${h.id}',this)">${ICONS.check}</button><span class="zen-item-text" style="font-size:12.5px;">${esc(h.title)}</span></div>
+              <button type="button" class="btn btn-icon btn-sm" style="border:none;" onclick="deleteHighlight('${ym}','${h.id}')">${ICONS.trash}</button>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    /* === 12. TAB 5: NOTEBOOK (TRUE TOGGLE + 1-TO-1 MULTI-LINE + PER-PAGE UNDO/REDO) === */
+    const nbHistory = {};
+    function getNBStack(pid) { if (!nbHistory[pid]) nbHistory[pid] = { past: [], future: [] }; return nbHistory[pid]; }
+    function pushNBSnapshot(pid) {
+      const ed = document.getElementById('nb-editor'); if (!ed) return;
+      const st = getNBStack(pid);
+      if (st.past[st.past.length - 1] !== ed.innerHTML) { st.past.push(ed.innerHTML); if (st.past.length > 50) st.past.shift(); st.future = []; }
+    }
+    function nbUndo(pid) {
+      const ed = document.getElementById('nb-editor'); if (!ed) return;
+      const st = getNBStack(pid); if (!st.past.length) return;
+      st.future.push(ed.innerHTML); ed.innerHTML = st.past.pop(); saveNBContent(pid); updateNBToolbarState();
+    }
+    function nbRedo(pid) {
+      const ed = document.getElementById('nb-editor'); if (!ed) return;
+      const st = getNBStack(pid); if (!st.future.length) return;
+      st.past.push(ed.innerHTML); ed.innerHTML = st.future.pop(); saveNBContent(pid); updateNBToolbarState();
+    }
+
+    function renderNotebookTab() {
+      const pg = state.notebook.pages.find(p => p.id === state.notebook.activePageId) || state.notebook.pages[0];
+      return `<div class="grid-12">
+        <div class="card col-4 stack">
+          <div class="row-between"><h2 class="font-serif" style="font-size:20px;font-weight:500;margin:0;">Pages</h2><button type="button" class="btn btn-primary btn-sm" onclick="addNBPage()">+ New</button></div>
+          <div class="stack" style="gap:6px;">
+            ${state.notebook.pages.map(p => `<div class="row-between card-subtle" style="cursor:pointer;background:${pg && p.id === pg.id ? 'var(--ink)' : 'var(--bg-subtle)'};color:${pg && p.id === pg.id ? 'var(--bg-card)' : 'var(--ink)'};" onclick="state.notebook.activePageId='${p.id}';save();renderApp()">
+              <div style="min-width:0;"><div style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.title || 'Untitled')}</div><div class="font-mono" style="font-size:10.5px;opacity:0.7;">${esc(p.updatedAt)}</div></div>
+              <button type="button" class="btn btn-icon btn-sm" style="border:none;background:transparent;color:inherit;" onclick="event.stopPropagation();deleteNBPage('${p.id}')">${ICONS.trash}</button>
+            </div>`).join('')}
+          </div>
+        </div>
+        <div class="card col-8">
+          ${pg ? `
+            <div class="nb-toolbar">
+              <div class="row wrap" style="gap:4px;">
+                <button type="button" class="nb-tool-btn" onmousedown="event.preventDefault();nbUndo('${pg.id}')" title="Undo (Ctrl+Z)">↩</button>
+                <button type="button" class="nb-tool-btn" onmousedown="event.preventDefault();nbRedo('${pg.id}')" title="Redo (Ctrl+Shift+Z)">↪</button>
+                <button type="button" class="nb-tool-btn" data-fmt="bold" onmousedown="event.preventDefault();nbInline('bold','${pg.id}')">B</button>
+                <button type="button" class="nb-tool-btn" data-fmt="italic" onmousedown="event.preventDefault();nbInline('italic','${pg.id}')"><i>I</i></button>
+                <button type="button" class="nb-tool-btn" data-fmt="underline" onmousedown="event.preventDefault();nbInline('underline','${pg.id}')"><u>U</u></button>
+                <button type="button" class="nb-tool-btn" data-fmt="H1" onmousedown="event.preventDefault();nbToggleBlock('H1','${pg.id}')">H1</button>
+                <button type="button" class="nb-tool-btn" data-fmt="H2" onmousedown="event.preventDefault();nbToggleBlock('H2','${pg.id}')">H2</button>
+                <button type="button" class="nb-tool-btn" data-fmt="UL" onmousedown="event.preventDefault();nbToggleBlock('UL','${pg.id}')">• List</button>
+                <button type="button" class="nb-tool-btn" data-fmt="TASK" onmousedown="event.preventDefault();nbToggleBlock('TASK','${pg.id}')">${ICONS.task} Task</button>
+                <button type="button" class="nb-tool-btn" data-fmt="BLOCKQUOTE" onmousedown="event.preventDefault();nbToggleBlock('BLOCKQUOTE','${pg.id}')">“Quote”</button>
+              </div>
+              <span id="nb-task-badge" class="pill font-mono">0/0 tasks</span>
+            </div>
+            <input value="${esc(pg.title)}" oninput="updateNBTitle('${pg.id}',this.value)" class="font-serif" style="width:100%;border:none;background:transparent;color:var(--ink);font-size:26px;font-weight:500;outline:none;margin-bottom:10px;" placeholder="Page title..." />
+            <div id="nb-editor" contenteditable="true" data-pid="${pg.id}" oninput="onNBInput('${pg.id}')" onkeydown="onNBKeyDown(event,'${pg.id}')" onclick="onNBClick(event,'${pg.id}')" onkeyup="updateNBToolbarState()" onmouseup="updateNBToolbarState()">${pg.content}</div>
+          ` : `<p style="color:var(--ink-muted);">Create a page to begin.</p>`}
+        </div>
+      </div>`;
+    }
+
+    function makeNBTaskNode(htmlContent = '', done = false) {
+      const d = document.createElement('div');
+      d.className = 'nb-task'; d.dataset.done = done ? 'true' : 'false';
+      d.innerHTML = `<span class="nb-task-cb" contenteditable="false">${done ? ICONS.check : ''}</span><span class="nb-task-text">${htmlContent || '<br>'}</span><button type="button" class="nb-promote" contenteditable="false">→ Work</button>`;
+      return d;
+    }
+
+    function getSelectedNBBlocks(ed) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return [];
+      const range = sel.getRangeAt(0);
+      if (!ed.contains(range.commonAncestorContainer)) return [];
+      const blocks = [];
+      const collect = (node) => {
+        if (node.nodeType === 3) {
+          if (node.parentElement === ed && node.textContent.trim()) {
+            const p = document.createElement('p'); p.textContent = node.textContent; ed.replaceChild(p, node); blocks.push(p);
+          }
+          return;
+        }
+        if (node.nodeType !== 1) return;
+        if (node.tagName === 'UL') {
+          Array.from(node.children).forEach(li => { if (range.intersectsNode(li)) blocks.push(li); });
+        } else if (['P', 'H1', 'H2', 'BLOCKQUOTE', 'DIV'].includes(node.tagName)) {
+          if (range.intersectsNode(node)) blocks.push(node);
+        }
+      };
+      Array.from(ed.childNodes).forEach(collect);
+      if (!blocks.length) {
+        let cur = range.startContainer;
+        while (cur && cur.parentElement !== ed) cur = cur.parentElement;
+        if (cur && cur.nodeType === 1) {
+          if (cur.tagName === 'UL') {
+            let li = range.startContainer;
+            while (li && li.parentElement !== cur) li = li.parentElement;
+            if (li && li.tagName === 'LI') blocks.push(li);
+          } else blocks.push(cur);
+        }
+      }
+      return blocks;
+    }
+
+    function splitLinesHTML(el) {
+      const raw = el.classList.contains('nb-task') ? (el.querySelector('.nb-task-text')?.innerHTML || '') : el.innerHTML;
+      const parts = raw.split(/<br\s*\/?>/i).map(s => s.trim());
+      return parts.length > 1 ? parts.filter((s, i) => s !== '' || i === 0) : [raw];
+    }
+
+    function nbInline(cmd, pid) {
+      pushNBSnapshot(pid);
+      document.execCommand(cmd, false, null);
+      saveNBContent(pid);
+      updateNBToolbarState();
+    }
+
+    function nbToggleBlock(type, pid) {
+      const ed = document.getElementById('nb-editor'); if (!ed) return;
+      ed.focus();
+      const blocks = getSelectedNBBlocks(ed);
+      if (!blocks.length) {
+        pushNBSnapshot(pid);
+        const node = type === 'TASK' ? makeNBTaskNode('') : type === 'UL' ? (() => { const u = document.createElement('ul'); u.innerHTML = '<li><br></li>'; return u; })() : (() => { const n = document.createElement(type.toLowerCase()); n.innerHTML = '<br>'; return n; })();
+        ed.appendChild(node);
+        saveNBContent(pid); updateNBToolbarState(); return;
+      }
+      pushNBSnapshot(pid);
+      const isSame = (b) => type === 'TASK' ? b.classList.contains('nb-task') : type === 'UL' ? b.tagName === 'LI' : b.tagName === type;
+      const allActive = blocks.every(isSame);
+      const created = [];
+
+      blocks.forEach(b => {
+        const lines = splitLinesHTML(b);
+        const target = allActive ? 'P' : type;
+        const parent = b.parentElement;
+        const nodes = lines.map(line => {
+          if (target === 'TASK') return makeNBTaskNode(line, false);
+          if (target === 'UL') { const li = document.createElement('li'); li.innerHTML = line || '<br>'; return li; }
+          const el = document.createElement(target.toLowerCase()); el.innerHTML = line || '<br>'; return el;
+        });
+        if (parent && parent.tagName === 'UL' && target !== 'UL') {
+          const before = [], after = [];
+          let seen = false;
+          Array.from(parent.children).forEach(li => { if (li === b) seen = true; else if (!seen) before.push(li); else after.push(li); });
+          const frag = document.createDocumentFragment();
+          if (before.length) { const u1 = document.createElement('ul'); before.forEach(x => u1.appendChild(x)); frag.appendChild(u1); }
+          nodes.forEach(n => { frag.appendChild(n); created.push(n); });
+          if (after.length) { const u2 = document.createElement('ul'); after.forEach(x => u2.appendChild(x)); frag.appendChild(u2); }
+          parent.replaceWith(frag);
+        } else if (target === 'UL') {
+          if (parent && parent.tagName === 'UL') {
+            nodes.forEach(n => { parent.insertBefore(n, b); created.push(n); }); b.remove();
+          } else {
+            const u = document.createElement('ul');
+            nodes.forEach(n => { u.appendChild(n); created.push(n); });
+            b.replaceWith(u);
+          }
+        } else {
+          const frag = document.createDocumentFragment();
+          nodes.forEach(n => { frag.appendChild(n); created.push(n); });
+          b.replaceWith(frag);
+        }
+      });
+
+      if (created.length) {
+        const sel = window.getSelection();
+        const r = document.createRange();
+        const first = created[0].classList.contains('nb-task') ? created[0].querySelector('.nb-task-text') : created[0];
+        const last = created[created.length - 1].classList.contains('nb-task') ? created[created.length - 1].querySelector('.nb-task-text') : created[created.length - 1];
+        r.setStart(first, 0); r.setEnd(last, last.childNodes.length);
+        sel.removeAllRanges(); sel.addRange(r);
+      }
+      saveNBContent(pid); updateNBToolbarState();
+    }
+
+    function updateNBToolbarState() {
+      const ed = document.getElementById('nb-editor'); if (!ed) return;
+      const tasks = ed.querySelectorAll('.nb-task');
+      const done = ed.querySelectorAll('.nb-task[data-done="true"]').length;
+      const badge = document.getElementById('nb-task-badge');
+      if (badge) badge.textContent = `${done}/${tasks.length} tasks`;
+      const blocks = getSelectedNBBlocks(ed);
+      document.querySelectorAll('.nb-tool-btn[data-fmt]').forEach(btn => {
+        const f = btn.dataset.fmt;
+        let act = false;
+        if (['bold', 'italic', 'underline'].includes(f)) { try { act = document.queryCommandState(f); } catch (e) {} }
+        else if (blocks.length) {
+          act = blocks.every(b => f === 'TASK' ? b.classList.contains('nb-task') : f === 'UL' ? b.tagName === 'LI' : b.tagName === f);
+        }
+        btn.classList.toggle('is-active', act);
+      });
+    }
+
+    function onNBClick(e, pid) {
+      const cb = e.target.closest('.nb-task-cb');
+      if (cb) {
+        e.preventDefault();
+        const task = cb.closest('.nb-task');
+        const next = task.dataset.done !== 'true';
+        task.dataset.done = next ? 'true' : 'false';
+        cb.innerHTML = next ? ICONS.check : '';
+        if (next) { playChime(); burstConfetti(cb); }
+        saveNBContent(pid); updateNBToolbarState(); return;
+      }
+      const prom = e.target.closest('.nb-promote');
+      if (prom) {
+        e.preventDefault();
+        const txt = prom.closest('.nb-task')?.querySelector('.nb-task-text')?.textContent?.trim();
+        if (txt) {
+          state.workTasks.unshift({ id: uid(), date: todayKey, title: txt, priority: 'Medium', energy: 'Steady', estMins: 25, actualMins: 0, repeat: 'none', pin: 'none', done: false, completedDates: {}, steps: [] });
+          save(); showToast(`Sent "${txt}" to Today's Work`);
+        }
+      }
+    }
+
+    function onNBInput(pid) {
+      const ed = document.getElementById('nb-editor'); if (!ed) return;
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        const node = sel.anchorNode;
+        if (node && node.nodeType === 3 && /^\[\s?\]\s/.test(node.textContent)) {
+          const blk = node.parentElement.closest('p,div');
+          if (blk && blk !== ed && !blk.classList.contains('nb-task')) {
+            pushNBSnapshot(pid);
+            const rest = node.textContent.replace(/^\[\s?\]\s/, '');
+            const t = makeNBTaskNode(esc(rest), false);
+            blk.replaceWith(t);
+            const r = document.createRange(); const tx = t.querySelector('.nb-task-text');
+            r.selectNodeContents(tx); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
+          }
+        }
+      }
+      saveNBContent(pid); updateNBToolbarState();
+    }
+
+    function onNBKeyDown(e, pid) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) nbRedo(pid); else nbUndo(pid);
+        return;
+      }
+      const sel = window.getSelection();
+      const task = sel?.anchorNode?.nodeType === 1 ? sel.anchorNode.closest('.nb-task') : sel?.anchorNode?.parentElement?.closest('.nb-task');
+      if (!task) return;
+      const tx = task.querySelector('.nb-task-text');
+      const empty = !tx || !tx.textContent.trim();
+      if (e.key === 'Enter') {
+        e.preventDefault(); pushNBSnapshot(pid);
+        if (empty) {
+          const p = document.createElement('p'); p.innerHTML = '<br>'; task.replaceWith(p);
+          const r = document.createRange(); r.setStart(p, 0); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+        } else {
+          const nt = makeNBTaskNode('', false); task.after(nt);
+          const r = document.createRange(); const ntx = nt.querySelector('.nb-task-text');
+          r.setStart(ntx, 0); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+        }
+        saveNBContent(pid); updateNBToolbarState();
+      } else if (e.key === 'Backspace' && empty) {
+        e.preventDefault(); pushNBSnapshot(pid);
+        const p = document.createElement('p'); p.innerHTML = '<br>'; task.replaceWith(p);
+        const r = document.createRange(); r.setStart(p, 0); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+        saveNBContent(pid); updateNBToolbarState();
+      }
+    }
+
+    function saveNBContent(pid) {
+      const ed = document.getElementById('nb-editor');
+      const pg = state.notebook.pages.find(p => p.id === pid);
+      if (ed && pg) { pg.content = ed.innerHTML; pg.updatedAt = formatShortDate(todayKey); save(); }
+    }
+    function updateNBTitle(pid, val) { const pg = state.notebook.pages.find(p => p.id === pid); if (pg) { pg.title = val; pg.updatedAt = formatShortDate(todayKey); save(); } }
+    function addNBPage() { const id = uid(); state.notebook.pages.unshift({ id, title: 'Untitled', updatedAt: formatShortDate(todayKey), content: '<p><br></p>' }); state.notebook.activePageId = id; save(); renderApp(); }
+    function deleteNBPage(id) { captureUndo(); state.notebook.pages = state.notebook.pages.filter(p => p.id !== id); if (state.notebook.activePageId === id) state.notebook.activePageId = state.notebook.pages[0]?.id || null; save(); renderApp(); showToast('Page deleted', true); }
+
+    /* === 13. TAB 6: GROCERIES & MEALS === */
+    function renderGroceriesTab() {
+      const list = state.groceryLists.find(l => l.id === state.activeGroceryListId) || state.groceryLists[0];
+      const ws = state.settings.mealWeekStart || getMonWeekStart(todayKey);
+      const plan = state.mealPlans[ws] || {};
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      return `<div class="stack" style="gap:16px;">
+        <div class="grid-12">
+          <div class="card col-4 stack">
+            <div class="row-between"><h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Lists</h2><button type="button" class="btn btn-sm" onclick="addGroceryList()">+ List</button></div>
+            ${state.groceryLists.map(l => `<button type="button" class="btn ${list && l.id === list.id ? 'btn-primary' : ''}" style="width:100%;justify-content:space-between;" onclick="state.activeGroceryListId='${l.id}';save();renderApp()"><span>${esc(l.name)}</span><span class="font-mono">${l.items.filter(i => !i.done).length}</span></button>`).join('')}
+          </div>
+          <div class="card col-8 stack">
+            <div class="row-between wrap">
+              <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">${list ? esc(list.name) : 'Groceries'}</h2>
+              ${list ? `<form onsubmit="addGroceryItem(event,'${list.id}')" class="row" style="gap:6px;"><input name="name" required class="input" style="padding:6px 11px;font-size:12.5px;" placeholder="Add item..." /><button type="submit" class="btn btn-primary btn-sm">Add</button></form>` : ''}
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              ${list ? list.items.map(it => `<div class="zen-row card-subtle row-between ${it.done ? 'is-done' : ''}" style="padding:9px 11px;">
+                <div class="row"><button type="button" class="zen-check ${it.done ? 'checked' : ''}" onclick="toggleGrocery('${list.id}','${it.id}',this)">${ICONS.check}</button><span class="zen-item-text" style="font-size:13px;">${esc(it.name)}</span></div>
+                <button type="button" class="btn btn-icon btn-sm" style="border:none;" onclick="deleteGrocery('${list.id}','${it.id}')">${ICONS.trash}</button>
+              </div>`).join('') : ''}
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row-between wrap" style="margin-bottom:12px;">
+            <div class="row" style="gap:8px;">
+              <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Meals This Week</h2>
+              <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.mealWeekStart=addDays('${ws}',-7);save();renderApp()">&lsaquo;</button>
+              <span class="font-mono" style="font-size:12px;color:var(--ink-muted);">${formatShortDate(ws)} – ${formatShortDate(addDays(ws, 6))}</span>
+              <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.mealWeekStart=addDays('${ws}',7);save();renderApp()">&rsaquo;</button>
+            </div>
+            <div class="row wrap" style="gap:6px;">
+              <button type="button" class="btn btn-accent btn-sm" onclick="syncMealsToGroceries('${ws}')">↻ Sync to Groceries</button>
+              <button type="button" class="btn btn-sm" onclick="copyLastWeekMeals('${ws}')">Copy Last Week</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+            ${days.map(d => `<div class="card-subtle stack" style="gap:7px;">
+              <b style="font-size:12.5px;">${d}</b>
+              ${['breakfast', 'lunch', 'dinner'].map(slot => {
+                const m = plan[d]?.[slot] || { name: '', ingredients: [] };
+                return `<button type="button" onclick="openMealModal('${ws}','${d}','${slot}')" style="text-align:left;padding:7px 9px;border-radius:11px;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);cursor:pointer;">
+                  <div style="font-size:10px;text-transform:uppercase;color:var(--ink-soft);">${slot}</div>
+                  <div style="font-size:12px;font-weight:500;margin-top:2px;">${m.name ? esc(m.name) : '+ Meal'}</div>
+                </button>`;
+              }).join('')}
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    /* === 14. TAB 7: SELF CARE === */
+    function renderSelfCareTab() {
+      const iso = state.settings.activeDate;
+      const log = state.selfCareLogs[iso] || {};
+      const cols = [['morning', 'Morning Skin'], ['night', 'Night Skin'], ['hair', 'Hair']];
+      return `<div class="stack" style="gap:16px;">
+        <div class="row-between"><h1 class="font-serif" style="font-size:24px;font-weight:500;margin:0;">Self Care · ${formatShortDate(iso)}</h1><button type="button" class="btn btn-sm" onclick="setActiveDate('${todayKey}')">Today</button></div>
+        <div class="grid-3">
+          ${cols.map(([k, lbl]) => {
+            const steps = state.selfCareRoutines[k] || [];
+            return `<div class="card stack">
+              <div class="row-between"><h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">${lbl}</h2><span class="font-mono" style="font-size:12px;color:var(--accent-2);">${steps.filter(s => log[s.id]).length}/${steps.length}</span></div>
+              <div class="stack" style="gap:7px;">
+                ${steps.map((s, idx) => `<div class="zen-row card-subtle row-between ${log[s.id] ? 'is-done' : ''}" style="padding:9px 11px;">
+                  <div class="row"><span class="font-mono" style="font-size:11px;color:var(--ink-soft);">${idx + 1}.</span><button type="button" class="zen-check ${log[s.id] ? 'checked' : ''}" onclick="toggleSC('${iso}','${s.id}',this)">${ICONS.check}</button><div><div class="zen-item-text" style="font-size:13px;font-weight:500;">${esc(s.name)}</div><span style="font-size:10.5px;color:var(--ink-muted);">${esc(s.tag)}</span></div></div>
+                  <button type="button" class="btn btn-icon btn-sm" style="border:none;" onclick="deleteSC('${k}','${s.id}')">${ICONS.trash}</button>
+                </div>`).join('')}
+              </div>
+              <form onsubmit="addSC(event,'${k}')" class="row" style="gap:6px;"><input name="name" required class="input" style="flex:1;padding:6px 10px;font-size:12px;" placeholder="+ Add step..." /><button type="submit" class="btn btn-primary btn-sm">+</button></form>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+
+    /* === 15. TAB 8: FITNESS === */
+    function renderFitnessTab() {
+      const ws = state.settings.fitnessWeekStart || getMonWeekStart(todayKey);
+      const wDays = Array.from({ length: 7 }, (_, i) => addDays(ws, i));
+      let done = 0, mins = 0;
+      wDays.forEach(d => state.fitness.sessions.filter(s => occursOnDate(s, d) && isDoneOn(s, d)).forEach(s => { done++; mins += Number(s.duration) || 0; }));
+      const goal = state.fitness.weeklyGoal || 5;
+      const ym = todayKey.slice(0, 7);
+      const [y, m] = ym.split('-').map(Number);
+      const dim = new Date(y, m, 0).getDate();
+      const trained = state.fitness.trainedDays[ym] || [];
+      const tdNum = parseInt(todayKey.slice(8), 10);
+
+      return `<div class="stack" style="gap:16px;">
+        <div class="card">
+          <div class="row-between wrap" style="margin-bottom:12px;">
+            <div class="row" style="gap:8px;">
+              <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.fitnessWeekStart=addDays('${ws}',-7);save();renderApp()">&lsaquo;</button>
+              <h1 class="font-serif" style="font-size:22px;font-weight:500;margin:0;">${formatShortDate(ws)} – ${formatShortDate(wDays[6])}</h1>
+              <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.fitnessWeekStart=addDays('${ws}',7);save();renderApp()">&rsaquo;</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddWorkoutModal('${todayKey}')">+ Session</button>
+          </div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Weekly Goal</div><div class="font-serif" style="font-size:26px;">${done} / ${goal}</div></div>
+            <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Total Time</div><div class="font-serif" style="font-size:26px;">${mins}m</div></div>
+            <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Avg Duration</div><div class="font-serif" style="font-size:26px;">${done ? Math.round(mins / done) : 0}m</div></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, Math.round((done / goal) * 100))}%;"></div></div>
+        </div>
+        <div class="grid-12">
+          <div class="card col-8 stack">
+            <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Workout Log</h2>
+            ${wDays.map(d => {
+              const ss = state.fitness.sessions.filter(s => occursOnDate(s, d));
+              return `<div class="card-subtle row-between wrap" style="padding:10px 12px;">
+                <b class="font-mono" style="font-size:12px;width:72px;">${parseLocalDate(d).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' })}</b>
+                <div style="flex:1;min-width:160px;" class="stack">
+                  ${ss.map(s => {
+                    const isD = isDoneOn(s, d);
+                    return `<div class="zen-row row-between ${isD ? 'is-done' : ''}" style="font-size:12.5px;">
+                      <div class="row"><button type="button" class="zen-check ${isD ? 'checked' : ''}" onclick="toggleFitness('${s.id}','${d}',this)">${ICONS.check}</button><span class="zen-item-text">${esc(s.title)}</span></div>
+                      <div class="row" style="gap:6px;"><span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${s.duration}m · ${s.intensity}</span><button type="button" class="btn btn-icon btn-sm" style="border:none;" onclick="deleteFitness('${s.id}')">${ICONS.trash}</button></div>
+                    </div>`;
+                  }).join('') || `<span style="font-size:12px;color:var(--ink-soft);">Rest day</span>`}
+                </div>
+                <button type="button" class="btn btn-sm" onclick="openAddWorkoutModal('${d}')">+ Add</button>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="col-4">
+            <div class="heatmap-card">
+              <div class="row-between" style="margin-bottom:12px;">
+                <div><h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Training Days</h2><span style="font-size:11.5px;color:#A49F96;">${formatMonthYear(ym)}</span></div>
+                <span class="font-mono" style="color:#7D9B84;font-weight:700;">${trained.length}d</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">
+                ${Array.from({ length: dim }, (_, i) => {
+                  const dn = i + 1;
+                  return `<button type="button" class="heatmap-dot ${trained.includes(dn) ? 'trained' : ''} ${dn === tdNum ? 'is-today' : ''}" onclick="toggleTrainedDay('${ym}',${dn},this)">${dn}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    /* === 16. TAB 9: FINANCE (FULL ADD, FILTER, BREAKDOWN & DELETE) === */
+    function renderFinanceTab() {
+      const ym = state.settings.financeMonth || todayKey.slice(0, 7);
+      const exps = state.finance.expenses.filter(e => e.month === ym);
+      const filteredExps = ui.finFilter === 'All' ? exps : exps.filter(e => e.type === ui.finFilter);
+      const incList = state.finance.income.filter(i => i.month === ym);
+      const inc = incList.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const billsTotal = state.finance.bills.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const billsPaid = state.finance.bills.filter(b => b.paidMonths && b.paidMonths[ym]).reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const spend = exps.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const left = inc - billsTotal - spend;
+      const needS = exps.filter(e => e.type === 'Need').reduce((a, b) => a + Number(b.amount), 0);
+      const wantS = exps.filter(e => e.type === 'Want').reduce((a, b) => a + Number(b.amount), 0);
+      const funS = exps.filter(e => e.type === 'Fun').reduce((a, b) => a + Number(b.amount), 0);
+      const base = Math.max(1, billsTotal + spend);
+      const catTotals = {}; exps.forEach(e => { catTotals[e.category] = (catTotals[e.category] || 0) + Number(e.amount); });
+
+      return `<div class="stack" style="gap:16px;">
+        <div class="card">
+          <div class="row-between wrap" style="margin-bottom:14px;">
+            <div class="row" style="gap:8px;">
+              <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.financeMonth=shiftMonth('${ym}',-1);save();renderApp()">&lsaquo;</button>
+              <h1 class="font-serif" style="font-size:22px;font-weight:500;margin:0;">${formatMonthYear(ym)}</h1>
+              <button type="button" class="btn btn-icon btn-sm" onclick="state.settings.financeMonth=shiftMonth('${ym}',1);save();renderApp()">&rsaquo;</button>
+            </div>
+            <div class="row" style="gap:6px;">
+              ${CURRENCIES.map(c => `<button type="button" class="btn btn-sm ${state.settings.currency === c ? 'btn-primary' : ''}" onclick="state.settings.currency='${c}';save();renderApp()">${c}</button>`).join('')}
+              <span id="fin-total-spend" class="font-serif tabular" style="font-size:28px;margin-left:8px;">${fmtMoney(spend)}</span>
+            </div>
+          </div>
+          <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:12px;">
+            <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Income</div><b id="fin-sum-inc" class="font-mono" style="font-size:17px;color:var(--accent-1);">${fmtMoney(inc)}</b></div>
+            <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Bills (Paid / Total)</div><b id="fin-sum-bills" class="font-mono" style="font-size:17px;">${fmtMoney(billsPaid)} / ${fmtMoney(billsTotal)}</b></div>
+            <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Spending</div><b id="fin-sum-spend" class="font-mono" style="font-size:17px;color:var(--accent-2);">${fmtMoney(spend)}</b></div>
+            <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Left</div><b id="fin-sum-left" class="font-mono" style="font-size:17px;">${fmtMoney(left)}</b></div>
+          </div>
+          <div style="height:10px;border-radius:99px;overflow:hidden;display:flex;background:var(--bg-subtle);">
+            <div style="width:${(billsTotal / base) * 100}%;background:var(--accent-3);"></div>
+            <div style="width:${(needS / base) * 100}%;background:var(--accent-1);"></div>
+            <div style="width:${(wantS / base) * 100}%;background:var(--accent-4);"></div>
+            <div style="width:${(funS / base) * 100}%;background:var(--accent-2);"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- SPENDING -->
+          <div class="card stack">
+            <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Spending</h2>
+            <form onsubmit="addExpense(event)" class="stack" style="gap:8px;">
+              <div class="row" style="gap:6px;"><input name="amount" type="number" step="0.01" required class="input font-mono" style="width:95px;" placeholder="Amt" /><input name="note" required class="input" style="flex:1;" placeholder="What for?" /></div>
+              <input name="date" type="date" value="${todayKey}" class="input input-full font-mono" style="font-size:12px;" />
+              <div class="row" style="gap:5px;">${['Need', 'Want', 'Fun'].map(t => `<button type="button" class="btn btn-sm ${ui.finType === t ? 'btn-primary' : ''}" style="flex:1;" onclick="ui.finType='${t}';renderApp()">${t}</button>`).join('')}</div>
+              <div class="row wrap" style="gap:4px;">${EXP_CATS.map(c => `<button type="button" class="btn btn-sm ${ui.finCat === c ? 'btn-accent' : ''}" style="padding:3px 8px;font-size:11px;" onclick="ui.finCat='${c}';renderApp()">${c}</button>`).join('')}</div>
+              <button type="submit" class="btn btn-primary btn-sm">+ Add Expense</button>
+            </form>
+            <div class="row" style="gap:4px;">${['All', 'Need', 'Want', 'Fun'].map(f => `<button type="button" class="btn btn-sm ${ui.finFilter === f ? 'btn-primary' : ''}" style="flex:1;padding:4px;" onclick="ui.finFilter='${f}';renderApp()">${f}</button>`).join('')}</div>
+            <div class="stack" style="gap:6px;max-height:240px;overflow-y:auto;">
+              ${filteredExps.map(e => `<div class="card-subtle row-between" style="padding:8px 10px;font-size:12.5px;">
+                <div style="min-width:0;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(e.note)}</div><div style="font-size:10.5px;color:var(--ink-muted);">${e.type} · ${e.category} · ${formatShortDate(e.date)}</div></div>
+                <div class="row" style="gap:6px;"><b class="font-mono">${fmtMoney(e.amount)}</b><button type="button" class="btn btn-icon btn-sm" style="border:none;" onclick="deleteExpense('${e.id}')">${ICONS.trash}</button></div>
+              </div>`).join('') || `<span style="font-size:12px;color:var(--ink-muted);">No expenses.</span>`}
+            </div>
+          </div>
+
+          <!-- MONTHLY BILLS -->
+          <div class="card stack">
+            <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Monthly Bills</h2>
+            <form onsubmit="addBill(event)" class="stack" style="gap:7px;">
+              <input name="name" required class="input input-full" placeholder="Bill name (e.g. Wi-Fi)" />
+              <div class="row" style="gap:6px;"><input name="amount" type="number" required class="input font-mono" style="flex:1;" placeholder="Amount" /><input name="dueDay" type="number" min="1" max="31" value="1" class="input font-mono" style="width:74px;" placeholder="Day" title="Due day 1-31" /><button type="submit" class="btn btn-primary btn-sm">+ Add</button></div>
+            </form>
+            <div class="stack" style="gap:7px;">
+              ${state.finance.bills.map(b => {
+                const paid = !!(b.paidMonths && b.paidMonths[ym]);
+                return `<div class="zen-row card-subtle row-between ${paid ? 'is-done' : ''}" style="padding:9px 11px;font-size:12.5px;">
+                  <div class="row" style="min-width:0;"><button type="button" class="zen-check ${paid ? 'checked' : ''}" onclick="toggleBill('${b.id}','${ym}',this)">${ICONS.check}</button><div style="min-width:0;"><div class="zen-item-text" style="font-weight:600;">${esc(b.name)}</div><span class="pill font-mono" style="font-size:10px;">Due day ${b.dueDay}</span></div></div>
+                  <div class="row" style="gap:6px;"><b class="font-mono">${fmtMoney(b.amount)}</b><button type="button" class="btn btn-icon btn-sm" style="border:none;" onclick="deleteBill('${b.id}')">${ICONS.trash}</button></div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- INCOME & WHERE IT WENT -->
+          <div class="stack">
+            <div class="card stack">
+              <h2 class="font-serif" style="font-size:19px;font-weight:500;margin:0;">Income</h2>
+              <form onsubmit="addIncome(event,'${ym}')" class="stack" style="gap:7px;">
+                <input name="source" required class="input input-full" placeholder="Source (e.g. Salary)" />
+                <div class="row" style="gap:6px;"><input name="amount" type="number" required class="input font-mono" style="flex:1;" placeholder="Amount" /><input name="date" type="date" value="${todayKey}" class="input font-mono" style="width:128px;font-size:11.5px;" /><button type="submit" class="btn btn-primary btn-sm">+</button></div>
+              </form>
+              <div class="stack" style="gap:6px;">
+                ${incList.map(i => `<div class="card-subtle row-between" style="padding:8px 10px;font-size:12.5px;">
+                  <div><b>${esc(i.source)}</b><div style="font-size:10.5px;color:var(--ink-muted);">${formatShortDate(i.date)}</div></div>
+                  <div class="row" style="gap:6px;"><b class="font-mono" style="color:var(--accent-1);">${fmtMoney(i.amount)}</b><button type="button" class="btn btn-icon btn-sm" style="border:none;" onclick="deleteIncome('${i.id}')">${ICONS.trash}</button></div>
+                </div>`).join('')}
+              </div>
+            </div>
+            <div class="card stack">
+              <h2 class="font-serif" style="font-size:18px;font-weight:500;margin:0;">Where It Went</h2>
+              ${Object.entries(catTotals).sort((a, b) => b[1] - a[1]).map(([c, a]) => `<div class="row-between" style="font-size:12.5px;"><span style="color:var(--ink-muted);">${c}</span><b class="font-mono">${fmtMoney(a)}</b></div>`).join('') || `<span style="font-size:12px;color:var(--ink-muted);">No spending yet.</span>`}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    /* === 17. TUNNEL-VISION NOW VIEW + WEB AUDIO SOUNDSCAPES === */
+    const focus = { open: false, mode: 'flow', running: false, sec: 0, pomoSec: 25 * 60, timerId: null, taskId: null, customTitle: '', sound: 'off', noiseNode: null };
+    function fmtClock(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+
+    function setSoundscape(type) {
+      focus.sound = type;
+      if (focus.noiseNode) { try { focus.noiseNode.stop(); focus.noiseNode.disconnect(); } catch (e) {} focus.noiseNode = null; }
+      if (type !== 'off') {
+        try {
+          const ctx = getAudioCtx();
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < data.length; i++) {
+            const white = Math.random() * 2 - 1;
+            if (type === 'brown') { data[i] = (last + 0.02 * white) / 1.02; last = data[i]; data[i] *= 3.2; }
+            else if (type === 'rain') { data[i] = white * 0.25; }
+            else { data[i] = (last + 0.05 * white) / 1.05; last = data[i]; data[i] *= (Math.random() > 0.995 ? 2.6 : 1.1); }
+          }
+          const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+          const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = type === 'rain' ? 1400 : 420;
+          const g = ctx.createGain(); g.gain.value = 0.14;
+          src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start();
+          focus.noiseNode = src;
+        } catch (e) {}
+      }
+      if (focus.open) renderNowView();
+    }
+
+    function openNowView(taskId = null, customTitle = '') {
+      if (taskId) focus.taskId = taskId;
+      else if (!focus.taskId) {
+        const big = state.workTasks.find(t => occursOnDate(t, todayKey) && !isDoneOn(t, todayKey) && t.pin === 'big1') || state.workTasks.find(t => occursOnDate(t, todayKey) && !isDoneOn(t, todayKey));
+        focus.taskId = big ? big.id : null;
+      }
+      focus.customTitle = customTitle || '';
+      focus.open = true;
+      renderNowView();
+      document.getElementById('now-overlay').classList.add('open');
+    }
+    function closeNowView() { focus.open = false; document.getElementById('now-overlay').classList.remove('open'); }
+    function toggleFocusTimer() {
+      focus.running = !focus.running;
+      clearInterval(focus.timerId);
+      if (focus.running) {
+        focus.timerId = setInterval(() => {
+          if (focus.mode === 'flow') {
+            focus.sec++;
+            if (focus.sec > 0 && focus.sec % (45 * 60) === 0) { playChime(523.25); showToast('45m Flow Pulse: sip water & relax shoulders'); }
+          } else {
+            focus.pomoSec--;
+            if (focus.pomoSec <= 0) { finishFocusSession(); }
+          }
+          updateFocusClockDOM();
+        }, 1000);
+      }
+      updateFocusClockDOM();
+      if (focus.open) renderNowView();
+    }
+    function finishFocusSession() {
+      focus.running = false; clearInterval(focus.timerId); playChime(659.25);
+      const mins = focus.mode === 'flow' ? Math.max(1, Math.round(focus.sec / 60)) : 25;
+      if (focus.taskId) {
+        const t = state.workTasks.find(x => x.id === focus.taskId);
+        if (t) { t.actualMins = (t.actualMins || 0) + mins; save(); showToast(`Logged ${mins}m on "${t.title}"`); }
+      }
+      focus.sec = 0; focus.pomoSec = 25 * 60;
+      updateFocusClockDOM();
+      if (focus.open) renderNowView();
+    }
+    function updateFocusClockDOM() {
+      const txt = focus.mode === 'flow' ? fmtClock(focus.sec) : fmtClock(focus.pomoSec);
+      const hc = document.getElementById('header-focus-clock'); if (hc) hc.textContent = focus.running ? txt : 'Now';
+      const nc = document.getElementById('now-clock-val'); if (nc) nc.textContent = txt;
+    }
+    function renderNowView() {
+      const ov = document.getElementById('now-overlay');
+      const task = state.workTasks.find(t => t.id === focus.taskId);
+      const title = focus.customTitle || (task ? task.title : 'Deep Focus Session');
+      ov.innerHTML = `
+        <div class="row-between" style="width:100%;max-width:680px;">
+          <span class="pill font-mono">TUNNEL-VISION NOW VIEW</span>
+          <button type="button" class="btn btn-sm" onclick="closeNowView()">Exit Now View</button>
+        </div>
+        <div class="stack" style="align-items:center;text-align:center;max-width:520px;width:100%;gap:18px;">
+          <h1 class="font-serif" style="font-size:30px;font-weight:500;margin:0;">${esc(title)}</h1>
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn btn-sm ${focus.mode === 'flow' ? 'btn-primary' : ''}" onclick="focus.mode='flow';renderNowView()">Flow (Count-Up)</button>
+            <button type="button" class="btn btn-sm ${focus.mode === 'pomo' ? 'btn-primary' : ''}" onclick="focus.mode='pomo';renderNowView()">Pomodoro (25m)</button>
+          </div>
+          <div class="halo">
+            <div id="now-clock-val" class="font-serif tabular" style="font-size:48px;font-weight:500;">${focus.mode === 'flow' ? fmtClock(focus.sec) : fmtClock(focus.pomoSec)}</div>
+            <span style="font-size:11px;color:var(--ink-muted);">${focus.mode === 'flow' ? 'Gentle 45m pulse' : 'Focus block'}</span>
+          </div>
+          <div class="row" style="gap:8px;">
+            <button type="button" class="btn btn-primary" onclick="toggleFocusTimer()">${focus.running ? 'Pause' : 'Start Focus'}</button>
+            <button type="button" class="btn" onclick="finishFocusSession()">Log &amp; Finish</button>
+          </div>
+          <div class="row wrap" style="gap:6px;justify-content:center;">
+            ${[['off', 'Sound: Off'], ['brown', 'Brown Noise'], ['rain', 'Soft Rain'], ['fire', 'Fireplace']].map(([k, l]) =>
+              `<button type="button" class="btn btn-sm ${focus.sound === k ? 'btn-accent' : ''}" onclick="setSoundscape('${k}')">${l}</button>`
+            ).join('')}
+          </div>
+          ${task && task.steps && task.steps.length ? `<div class="card" style="width:100%;text-align:left;padding:14px 16px;">
+            <div style="font-size:11px;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">MICRO-STEPS</div>
+            <div class="stack" style="gap:6px;">
+              ${task.steps.map(s => `<div class="zen-row row ${s.done ? 'is-done' : ''}"><button type="button" class="zen-check ${s.done ? 'checked' : ''}" onclick="toggleMicroStep('${task.id}','${s.id}',this)">${ICONS.check}</button><span class="zen-item-text" style="font-size:13px;">${esc(s.text)}</span></div>`).join('')}
+            </div>
+          </div>` : ''}
+        </div>
+        <form onsubmit="catchStrayThought(event)" class="row" style="width:100%;max-width:560px;gap:8px;">
+          <input name="thought" required class="input" style="flex:1;" placeholder="Stray thought? Park it here without leaving focus..." />
+          <button type="submit" class="btn btn-sm">Park</button>
+        </form>
+      `;
+    }
+    function catchStrayThought(e) {
+      e.preventDefault();
+      const inp = e.target.querySelector('[name="thought"]');
+      const txt = inp.value.trim(); if (!txt) return;
+      state.parkingLot.unshift({ id: uid(), text: txt, cat: 'Idea', created: todayKey });
+      save(); inp.value = ''; showToast('Parked in Parking Lot');
+    }
+
+    /* === 18. QUICK-ADD, SEARCH, REVIEW, BUFFET & PICK-ONE MODALS === */
+    function openQuickAddModal() {
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:480px;">
+        <div class="row-between"><h3 class="font-serif" style="font-size:20px;margin:0;">Natural-Language Quick Add</h3><button type="button" class="btn btn-icon btn-sm" onclick="closeModal()">${ICONS.trash}</button></div>
+        <p style="font-size:12px;color:var(--ink-muted);margin:0;">Examples: <i>"Draft deck tomorrow #work !high"</i> · <i>"Coffee 180 #fun"</i> · <i>"Wi-Fi 1200 #bill"</i> · <i>"App idea #park"</i></p>
+        <form onsubmit="submitQuickAdd(event)" class="stack" style="gap:10px;">
+          <input name="q" autofocus required class="input input-full" placeholder="Type naturally and press Enter..." />
+          <div class="row" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Add</button></div>
+        </form>
+      </div>`);
+    }
+    function submitQuickAdd(e) {
+      e.preventDefault();
+      let txt = new FormData(e.target).get('q').trim();
+      let date = /\btomorrow\b/i.test(txt) ? addDays(todayKey, 1) : todayKey;
+      txt = txt.replace(/\btomorrow\b/i, '').trim();
+      const prio = /!high\b/i.test(txt) ? 'High' : /!low\b/i.test(txt) ? 'Low' : 'Medium';
+      txt = txt.replace(/!(high|med|medium|low)\b/gi, '').trim();
+      const amtM = txt.match(/\b(\d+(?:\.\d+)?)\b/);
+      const amt = amtM ? parseFloat(amtM[1]) : 0;
+      if (/#park\b/i.test(txt)) {
+        state.parkingLot.unshift({ id: uid(), text: txt.replace(/#park\b/i, '').trim(), cat: 'Idea', created: todayKey });
+        showToast('Added to Parking Lot');
+      } else if (/#bill\b/i.test(txt)) {
+        state.finance.bills.push({ id: uid(), name: txt.replace(/#bill\b/i, '').replace(amtM ? amtM[0] : '', '').trim(), amount: amt, dueDay: parseInt(date.slice(8), 10), paidMonths: {} });
+        showToast('Added Monthly Bill');
+      } else if (/#income\b/i.test(txt)) {
+        state.finance.income.unshift({ id: uid(), month: date.slice(0, 7), source: txt.replace(/#income\b/i, '').replace(amtM ? amtM[0] : '', '').trim(), amount: amt, date });
+        showToast('Logged Income');
+      } else if (/#(need|want|fun)\b/i.test(txt)) {
+        const type = txt.match(/#(need|want|fun)\b/i)[1];
+        const capT = type[0].toUpperCase() + type.slice(1).toLowerCase();
+        state.finance.expenses.unshift({ id: uid(), month: date.slice(0, 7), date, amount: amt, note: txt.replace(/#(need|want|fun)\b/i, '').replace(amtM ? amtM[0] : '', '').trim(), type: capT, category: 'Other' });
+        showToast(`Logged ${fmtMoney(amt)} ${capT}`);
+      } else {
+        state.workTasks.unshift({ id: uid(), date, title: txt.replace(/#work\b/i, '').trim(), priority: prio, energy: 'Steady', estMins: 30, actualMins: 0, repeat: 'none', pin: 'none', done: false, completedDates: {}, steps: [] });
+        showToast('Added Work Task');
+      }
+      save(); closeModal(); renderApp();
+    }
+
+    function openSearchModal() {
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:520px;">
+        <div class="row" style="gap:8px;"><input autofocus class="input input-full" placeholder="Search tasks, notes, events, parking lot, expenses..." oninput="renderSearchHits(this.value)" /><button type="button" class="btn btn-sm" onclick="closeModal()">Esc</button></div>
+        <div id="search-hits" class="stack" style="max-height:300px;overflow-y:auto;gap:6px;"></div>
+      </div>`);
+      renderSearchHits('');
+    }
+    function renderSearchHits(q) {
+      const box = document.getElementById('search-hits'); if (!box) return;
+      const t = q.trim().toLowerCase(), hits = [];
+      state.workTasks.forEach(x => { if (!t || x.title.toLowerCase().includes(t)) hits.push({ tab: 'work', badge: 'Work', title: x.title }); });
+      state.parkingLot.forEach(x => { if (!t || x.text.toLowerCase().includes(t)) hits.push({ tab: 'parking', badge: 'Park', title: x.text }); });
+      state.notebook.pages.forEach(x => { if (!t || x.title.toLowerCase().includes(t)) hits.push({ tab: 'notebook', badge: 'Note', title: x.title, pid: x.id }); });
+      state.calendarEvents.forEach(x => { if (!t || x.title.toLowerCase().includes(t)) hits.push({ tab: 'calendar', badge: 'Event', title: x.title }); });
+      state.finance.expenses.forEach(x => { if (!t || x.note.toLowerCase().includes(t)) hits.push({ tab: 'finance', badge: 'Spend', title: x.note }); });
+      box.innerHTML = hits.slice(0, 12).map(h => `<button type="button" class="btn" style="width:100%;justify-content:space-between;border-radius:12px;" onclick="${h.pid ? `state.notebook.activePageId='${h.pid}';` : ''}closeModal();setActiveTab('${h.tab}')"><span>${esc(h.title)}</span><span class="pill">${h.badge}</span></button>`).join('') || `<span style="font-size:12px;color:var(--ink-muted);text-align:center;">No matches.</span>`;
+    }
+
+    function openBuffetModal() {
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:440px;">
+        <div class="row-between"><h3 class="font-serif" style="font-size:20px;margin:0;">Buffet Mode — Modules</h3><button type="button" class="btn btn-icon btn-sm" onclick="closeModal()">${ICONS.trash}</button></div>
+        <div class="row" style="gap:8px;">
+          <button type="button" class="btn ${state.settings.buffetPreset === 'calm' ? 'btn-primary' : ''}" style="flex:1;" onclick="applyBuffet('calm');openBuffetModal()">Calm Focus (5)</button>
+          <button type="button" class="btn ${state.settings.buffetPreset === 'full' ? 'btn-primary' : ''}" style="flex:1;" onclick="applyBuffet('full');openBuffetModal()">Full Suite (9)</button>
+        </div>
+        <div class="stack" style="gap:6px;">
+          ${ALL_TABS.filter(t => !t.core).map(t => `<label class="card-subtle row-between" style="cursor:pointer;"><span>${t.label}</span><input type="checkbox" ${state.settings.visibleTabs[t.id] ? 'checked' : ''} onchange="state.settings.visibleTabs['${t.id}']=this.checked;save();renderNavigation()" /></label>`).join('')}
+        </div>
+      </div>`);
+    }
+
+    function openPickOneModal() {
+      const cands = state.workTasks.filter(t => occursOnDate(t, state.settings.activeDate) && !isDoneOn(t, state.settings.activeDate));
+      const pick = cands.length ? cands[Math.floor(Math.random() * cands.length)] : null;
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:400px;text-align:center;">
+        <div class="pill" style="margin:0 auto;">ANTI-PARALYSIS PICKER</div>
+        <h3 class="font-serif" style="font-size:22px;margin:6px 0;">${pick ? esc(pick.title) : 'All tasks completed!'}</h3>
+        ${pick ? `<p style="font-size:12.5px;color:var(--ink-muted);margin:0;">${pick.energy} · ${pick.estMins}m</p>` : ''}
+        <div class="row" style="justify-content:center;gap:8px;margin-top:8px;">
+          ${pick ? `<button type="button" class="btn btn-primary" onclick="closeModal();openNowView('${pick.id}')">Start Now View</button><button type="button" class="btn" onclick="openPickOneModal()">Pick Another</button>` : `<button type="button" class="btn" onclick="closeModal()">Close</button>`}
+        </div>
+      </div>`);
+    }
+
+    function openReviewModal() {
+      const days = Array.from({ length: 7 }, (_, i) => addDays(todayKey, -i));
+      const avg = Math.round(days.reduce((a, d) => a + getDayStats(d).overallPct, 0) / 7);
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:460px;">
+        <div class="row-between"><h3 class="font-serif" style="font-size:21px;margin:0;">✦ Weekly Zen Review</h3><button type="button" class="btn btn-icon btn-sm" onclick="closeModal()">${ICONS.trash}</button></div>
+        <div class="grid-2">
+          <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">7-Day Avg Completion</div><div class="font-serif" style="font-size:28px;">${avg}%</div></div>
+          <div class="card-subtle"><div style="font-size:11px;color:var(--ink-muted);">Active Streak</div><div class="font-serif" style="font-size:28px;">${getStreak()}d</div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-muted);margin:0;">Consistency beats intensity. Use Low-Battery Day whenever energy dips.</p>
+      </div>`);
+    }
+
+    /* === 19. CRUD HANDLERS === */
+    function toggleWorkTask(id, iso, btn) { const t = state.workTasks.find(x => x.id === id); if (!t) return; const nxt = !isDoneOn(t, iso); setDoneOn(t, iso, nxt); save(); applyCheckInPlace(btn, nxt); }
+    function addWorkTask(e) { e.preventDefault(); const f = new FormData(e.target); state.workTasks.unshift({ id: uid(), date: state.settings.activeDate, title: f.get('title').trim(), estMins: Number(f.get('estMins')) || 30, actualMins: 0, priority: f.get('priority'), energy: f.get('energy'), repeat: f.get('repeat'), pin: f.get('pin'), done: false, completedDates: {}, steps: [] }); save(); renderApp(); }
+    function deleteWorkTask(id) { captureUndo(); state.workTasks = state.workTasks.filter(x => x.id !== id); save(); renderApp(); showToast('Task deleted', true); }
+    function addMicroStep(e, tid) { e.preventDefault(); const t = state.workTasks.find(x => x.id === tid); if (!t) return; t.steps.push({ id: uid(), text: new FormData(e.target).get('step').trim(), done: false }); save(); renderApp(); }
+    function addTwoMinStarter(tid) { const t = state.workTasks.find(x => x.id === tid); if (!t) return; t.steps.unshift({ id: uid(), text: 'Just 2 min: open file & write first line', done: false }); save(); renderApp(); }
+    function toggleMicroStep(tid, sid, btn) { const t = state.workTasks.find(x => x.id === tid); const s = t?.steps.find(x => x.id === sid); if (!s) return; s.done = !s.done; save(); applyCheckInPlace(btn, s.done); }
+    function deleteMicroStep(tid, sid) { const t = state.workTasks.find(x => x.id === tid); if (!t) return; t.steps = t.steps.filter(x => x.id !== sid); save(); renderApp(); }
+    function moveAllPastToToday() { captureUndo(); state.workTasks.forEach(t => { if ((!t.repeat || t.repeat === 'none') && !t.done && t.date < todayKey) t.date = todayKey; }); save(); renderApp(); showToast('Moved past tasks to Today', true); }
+    function sweepPastToParking() {
+      captureUndo();
+      const kept = [];
+      state.workTasks.forEach(t => {
+        if ((!t.repeat || t.repeat === 'none') && !t.done && t.date < todayKey) state.parkingLot.unshift({ id: uid(), text: t.title, cat: 'Someday', created: todayKey });
+        else kept.push(t);
+      });
+      state.workTasks = kept; save(); renderApp(); showToast('Swept overdue tasks to Parking Lot', true);
+    }
+
+    function addParkingItem(e) { e.preventDefault(); const f = new FormData(e.target); state.parkingLot.unshift({ id: uid(), text: f.get('text').trim(), cat: f.get('cat'), created: todayKey }); save(); renderApp(); }
+    function promoteParkingToWork(id) { captureUndo(); const p = state.parkingLot.find(x => x.id === id); if (!p) return; state.workTasks.unshift({ id: uid(), date: todayKey, title: p.text, priority: 'Medium', energy: 'Steady', estMins: 30, actualMins: 0, repeat: 'none', pin: 'none', done: false, completedDates: {}, steps: [] }); state.parkingLot = state.parkingLot.filter(x => x.id !== id); save(); renderApp(); showToast('Moved to Today’s Work', true); }
+    function deleteParkingItem(id) { captureUndo(); state.parkingLot = state.parkingLot.filter(x => x.id !== id); save(); renderApp(); showToast('Removed from Parking Lot', true); }
+
+    function toggleSchedule(iso, id, btn) { const b = (state.schedule[iso] || []).find(x => x.id === id); if (!b) return; b.done = !b.done; save(); applyCheckInPlace(btn, b.done); }
+    function deleteSchedule(iso, id) { captureUndo(); state.schedule[iso] = (state.schedule[iso] || []).filter(x => x.id !== id); save(); renderApp(); showToast('Block removed', true); }
+    function openAddScheduleModal(iso) { openModalHTML(`<div class="card stack" style="width:100%;max-width:380px;"><h3 class="font-serif" style="margin:0;">Add Schedule Block</h3><form onsubmit="addSchedule(event,'${iso}')" class="stack"><input name="time" required class="input" placeholder="e.g. 03:00 pm" /><input name="title" required class="input" placeholder="Activity" /><div class="row" style="justify-content:flex-end;"><button type="button" class="btn btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary btn-sm">Add</button></div></form></div>`); }
+    function addSchedule(e, iso) { e.preventDefault(); const f = new FormData(e.target); if (!state.schedule[iso]) state.schedule[iso] = []; state.schedule[iso].push({ id: uid(), time: f.get('time'), title: f.get('title'), cat: 'work', done: false, focusedMins: 0 }); save(); closeModal(); renderApp(); }
+    function onScheduleDrop(e, iso, idx) {
+      e.preventDefault(); e.currentTarget.classList.remove('drop-active');
+      if (!ui.drag || ui.drag.type !== 'work') return;
+      const t = state.workTasks.find(x => x.id === ui.drag.id); if (!t) return;
+      if (!state.schedule[iso]) state.schedule[iso] = [];
+      const tm = state.schedule[iso][idx]?.time || '10:00 am';
+      state.schedule[iso].splice(idx, 0, { id: uid(), time: tm, title: t.title, cat: 'work', done: false, focusedMins: 0 });
+      ui.drag = null; save(); renderApp(); showToast(`Scheduled "${t.title}" at ${tm}`);
+    }
+
+    function ensureTracker(iso) { if (!state.trackers[iso]) state.trackers[iso] = { items: [{ id: 'tr1', name: 'Supplements', done: false }, { id: 'tr2', name: 'Read 15 min', done: false }, { id: 'tr3', name: 'Meditate 5 min', done: false }], water: 0, mood: 'Calm' }; return state.trackers[iso]; }
+    function toggleTracker(iso, id, btn) { const it = ensureTracker(iso).items.find(x => x.id === id); if (!it) return; it.done = !it.done; save(); applyCheckInPlace(btn, it.done); }
+    function setWater(iso, n) { ensureTracker(iso).water = n; save(); renderApp(); }
+    function setMood(iso, m) { ensureTracker(iso).mood = m; save(); renderApp(); }
+    function toggleHabit(id, idx, btn) { const h = state.habits.find(x => x.id === id); if (!h) return; h.days[idx] = !h.days[idx]; save(); btn.style.background = h.days[idx] ? 'var(--accent-1)' : 'var(--bg-subtle)'; if (h.days[idx]) { playChime(); burstConfetti(btn); } }
+    function openAddDopamineModal() { openModalHTML(`<div class="card stack" style="width:100%;max-width:380px;"><h3 class="font-serif" style="margin:0;">Add Dopamine Recharge</h3><form onsubmit="addDopamine(event)" class="stack"><input name="text" required class="input" placeholder="e.g. Stretch on balcony" /><select name="dur" class="select"><option>5m</option><option>15m</option></select><div class="row" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Add</button></div></form></div>`); }
+    function addDopamine(e) { e.preventDefault(); const f = new FormData(e.target); state.dopamineMenu.push({ id: uid(), text: f.get('text').trim(), dur: f.get('dur') }); save(); closeModal(); renderApp(); }
+
+    function openCalEventModal(iso, eid = null) {
+      const ev = eid ? state.calendarEvents.find(x => x.id === eid) : null;
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:400px;"><h3 class="font-serif" style="margin:0;">${ev ? 'Edit Event' : 'Add Event'}</h3><form onsubmit="saveCalEvent(event,'${ev ? ev.id : ''}')" class="stack"><input name="title" required value="${esc(ev ? ev.title : '')}" class="input" placeholder="Event title" /><div class="row" style="gap:6px;"><input name="date" type="date" value="${ev ? ev.date : iso}" class="input" style="flex:1;" /><input name="time" value="${esc(ev ? ev.time : '10:00 am')}" class="input" style="width:110px;" /></div><div class="row" style="gap:6px;"><select name="color" class="select" style="flex:1;">${['sage', 'sky', 'peach', 'amber'].map(c => `<option value="${c}" ${ev && ev.color === c ? 'selected' : ''}>${c}</option>`).join('')}</select><select name="repeat" class="select" style="flex:1;">${['none', 'daily', 'weekdays', 'weekly', 'monthly'].map(r => `<option value="${r}" ${ev && ev.repeat === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div><div class="row-between">${ev ? `<button type="button" class="btn btn-sm" style="color:var(--accent-2);" onclick="deleteCalEvent('${ev.id}')">Delete</button>` : '<span></span>'}<button type="submit" class="btn btn-primary btn-sm">Save</button></div></form></div>`);
+    }
+    function saveCalEvent(e, id) { e.preventDefault(); const f = new FormData(e.target); const d = { title: f.get('title').trim(), date: f.get('date'), time: f.get('time'), color: f.get('color'), repeat: f.get('repeat') }; if (id) { const i = state.calendarEvents.findIndex(x => x.id === id); if (i > -1) state.calendarEvents[i] = { ...state.calendarEvents[i], ...d }; } else state.calendarEvents.push({ id: uid(), ...d }); save(); closeModal(); renderApp(); }
+    function deleteCalEvent(id) { captureUndo(); state.calendarEvents = state.calendarEvents.filter(x => x.id !== id); save(); closeModal(); renderApp(); showToast('Event deleted', true); }
+    function onCalDrop(e, iso) { e.preventDefault(); e.currentTarget.classList.remove('drop-active'); if (!ui.drag || ui.drag.type !== 'cal') return; const ev = state.calendarEvents.find(x => x.id === ui.drag.id); if (ev && ev.date !== iso) { captureUndo(); ev.date = iso; save(); renderApp(); showToast(`Moved "${ev.title}" to ${formatShortDate(iso)}`, true); } ui.drag = null; }
+    function addHighlight(e, ym) { e.preventDefault(); if (!state.monthHighlights[ym]) state.monthHighlights[ym] = []; state.monthHighlights[ym].push({ id: uid(), title: new FormData(e.target).get('title').trim(), done: false }); save(); renderApp(); }
+    function toggleHighlight(ym, id, btn) { const h = (state.monthHighlights[ym] || []).find(x => x.id === id); if (!h) return; h.done = !h.done; save(); applyCheckInPlace(btn, h.done); }
+    function deleteHighlight(ym, id) { captureUndo(); state.monthHighlights[ym] = (state.monthHighlights[ym] || []).filter(x => x.id !== id); save(); renderApp(); showToast('Highlight removed', true); }
+    function exportCalendarICS() {
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Zen Flow//EN'];
+      state.calendarEvents.forEach(e => { lines.push('BEGIN:VEVENT', `UID:${e.id}@zenflow`, `DTSTART;VALUE=DATE:${e.date.replace(/-/g, '')}`, `SUMMARY:${e.title}`, 'END:VEVENT'); });
+      lines.push('END:VCALENDAR');
+      downloadBlobFile(`zen-calendar-${todayKey}.ics`, lines.join('\r\n'), 'text/calendar');
+    }
+    function handleICSImport(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const blocks = String(ev.target.result || '').split('BEGIN:VEVENT').slice(1);
+        let n = 0;
+        blocks.forEach(b => {
+          const sm = b.match(/SUMMARY[^:]*:([^\r\n]+)/i), dm = b.match(/DTSTART[^:]*:(\d{4})(\d{2})(\d{2})/i);
+          if (sm && dm) { state.calendarEvents.push({ id: uid(), date: `${dm[1]}-${dm[2]}-${dm[3]}`, title: sm[1].trim(), time: 'All day', color: 'sky', repeat: 'none' }); n++; }
+        });
+        save(); renderApp(); showToast(`Imported ${n} events`);
+      };
+      r.readAsText(f); e.target.value = '';
+    }
+
+    function addGroceryList() { const id = uid(); state.groceryLists.push({ id, name: `List ${state.groceryLists.length + 1}`, items: [] }); state.activeGroceryListId = id; save(); renderApp(); }
+    function addGroceryItem(e, lid) { e.preventDefault(); const l = state.groceryLists.find(x => x.id === lid); if (l) { l.items.unshift({ id: uid(), name: new FormData(e.target).get('name').trim(), done: false }); save(); renderApp(); } }
+    function toggleGrocery(lid, iid, btn) { const it = state.groceryLists.find(x => x.id === lid)?.items.find(x => x.id === iid); if (!it) return; it.done = !it.done; save(); applyCheckInPlace(btn, it.done); }
+    function deleteGrocery(lid, iid) { captureUndo(); const l = state.groceryLists.find(x => x.id === lid); if (l) { l.items = l.items.filter(x => x.id !== iid); save(); renderApp(); showToast('Item removed', true); } }
+    function openMealModal(ws, d, slot) {
+      const m = state.mealPlans[ws]?.[d]?.[slot] || { name: '', ingredients: [] };
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:400px;"><h3 class="font-serif" style="margin:0;">${d} · ${slot}</h3><form onsubmit="saveMeal(event,'${ws}','${d}','${slot}')" class="stack"><input name="name" value="${esc(m.name)}" class="input" placeholder="Meal name" /><input name="ings" value="${esc((m.ingredients || []).join(', '))}" class="input" placeholder="Ingredients (comma separated)" /><div class="row" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Save</button></div></form></div>`);
+    }
+    function saveMeal(e, ws, d, slot) { e.preventDefault(); const f = new FormData(e.target); if (!state.mealPlans[ws]) state.mealPlans[ws] = {}; if (!state.mealPlans[ws][d]) state.mealPlans[ws][d] = {}; state.mealPlans[ws][d][slot] = { name: f.get('name').trim(), ingredients: f.get('ings').split(',').map(s => s.trim()).filter(Boolean) }; save(); closeModal(); renderApp(); }
+    function syncMealsToGroceries(ws) {
+      const list = state.groceryLists.find(l => l.id === state.activeGroceryListId) || state.groceryLists[0]; if (!list) return;
+      const have = new Set(list.items.map(i => i.name.toLowerCase()));
+      let added = 0;
+      Object.values(state.mealPlans[ws] || {}).forEach(day => Object.values(day).forEach(m => (m.ingredients || []).forEach(ing => { if (!have.has(ing.toLowerCase())) { list.items.unshift({ id: uid(), name: ing, done: false }); have.add(ing.toLowerCase()); added++; } })));
+      save(); renderApp(); showToast(added ? `Added ${added} missing ingredients` : 'Groceries already up to date');
+    }
+    function copyLastWeekMeals(ws) { const prev = state.mealPlans[addDays(ws, -7)]; if (!prev) { showToast('No meals found last week'); return; } state.mealPlans[ws] = JSON.parse(JSON.stringify(prev)); save(); renderApp(); showToast('Copied last week'); }
+
+    function toggleSC(iso, sid, btn) { if (!state.selfCareLogs[iso]) state.selfCareLogs[iso] = {}; const nxt = !state.selfCareLogs[iso][sid]; state.selfCareLogs[iso][sid] = nxt; save(); applyCheckInPlace(btn, nxt); }
+    function addSC(e, k) { e.preventDefault(); state.selfCareRoutines[k].push({ id: uid(), name: new FormData(e.target).get('name').trim(), tag: 'Daily' }); save(); renderApp(); }
+    function deleteSC(k, id) { captureUndo(); state.selfCareRoutines[k] = state.selfCareRoutines[k].filter(x => x.id !== id); save(); renderApp(); showToast('Step removed', true); }
+
+    function openAddWorkoutModal(iso) { openModalHTML(`<div class="card stack" style="width:100%;max-width:380px;"><h3 class="font-serif" style="margin:0;">Log Workout</h3><form onsubmit="addFitness(event,'${iso}')" class="stack"><input name="title" required class="input" placeholder="Focus (e.g. Pilates)" /><div class="row" style="gap:6px;"><input name="duration" type="number" value="45" class="input" style="flex:1;" /><select name="intensity" class="select" style="flex:1;"><option>Medium</option><option>High</option><option>Low</option></select></div><select name="repeat" class="select"><option value="none">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option></select><div class="row" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Save</button></div></form></div>`); }
+    function addFitness(e, iso) { e.preventDefault(); const f = new FormData(e.target); state.fitness.sessions.push({ id: uid(), date: iso, title: f.get('title').trim(), time: '12:00 pm', duration: Number(f.get('duration')) || 30, intensity: f.get('intensity'), repeat: f.get('repeat'), done: false, completedDates: {} }); save(); closeModal(); renderApp(); }
+    function toggleFitness(id, iso, btn) { const s = state.fitness.sessions.find(x => x.id === id); if (!s) return; const nxt = !isDoneOn(s, iso); setDoneOn(s, iso, nxt); save(); applyCheckInPlace(btn, nxt); }
+    function deleteFitness(id) { captureUndo(); state.fitness.sessions = state.fitness.sessions.filter(x => x.id !== id); save(); renderApp(); showToast('Session removed', true); }
+    function toggleTrainedDay(ym, d, btn) { if (!state.fitness.trainedDays[ym]) state.fitness.trainedDays[ym] = []; const a = state.fitness.trainedDays[ym], i = a.indexOf(d); if (i > -1) a.splice(i, 1); else a.push(d); save(); btn.classList.toggle('trained', i === -1); }
+
+    function addExpense(e) { e.preventDefault(); const f = new FormData(e.target); const dt = f.get('date') || todayKey; state.finance.expenses.unshift({ id: uid(), month: dt.slice(0, 7), date: dt, amount: Number(f.get('amount')) || 0, note: f.get('note').trim(), type: ui.finType, category: ui.finCat }); save(); renderApp(); }
+    function deleteExpense(id) { captureUndo(); state.finance.expenses = state.finance.expenses.filter(x => x.id !== id); save(); renderApp(); showToast('Expense deleted', true); }
+    function addBill(e) { e.preventDefault(); const f = new FormData(e.target); state.finance.bills.push({ id: uid(), name: f.get('name').trim(), amount: Number(f.get('amount')) || 0, dueDay: Number(f.get('dueDay')) || 1, paidMonths: {} }); save(); renderApp(); }
+    function toggleBill(id, ym, btn) { const b = state.finance.bills.find(x => x.id === id); if (!b) return; if (!b.paidMonths) b.paidMonths = {}; const nxt = !b.paidMonths[ym]; b.paidMonths[ym] = nxt; save(); applyCheckInPlace(btn, nxt); }
+    function deleteBill(id) { captureUndo(); state.finance.bills = state.finance.bills.filter(x => x.id !== id); save(); renderApp(); showToast('Bill deleted', true); }
+    function addIncome(e, ym) { e.preventDefault(); const f = new FormData(e.target); state.finance.income.unshift({ id: uid(), month: ym, source: f.get('source').trim(), amount: Number(f.get('amount')) || 0, date: f.get('date') || todayKey }); save(); renderApp(); }
+    function deleteIncome(id) { captureUndo(); state.finance.income = state.finance.income.filter(x => x.id !== id); save(); renderApp(); showToast('Income deleted', true); }
+
+    function exportJSON() { downloadBlobFile(`zen-flow-backup-${todayKey}.json`, JSON.stringify(state, null, 2), 'application/json'); }
+    function handleJSONImport(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { try { captureUndo(); state = normalizeState(JSON.parse(ev.target.result)); save(); applyTheme(); renderApp(); showToast('Backup imported', true); } catch (err) { showToast('Invalid JSON file'); } }; r.readAsText(f); e.target.value = ''; }
+    function resetSampleData() { captureUndo(); state = createDefaultState(); save(); applyTheme(); renderApp(); showToast('Sample data reset', true); }
+
+    /* === 20. LOCAL-FIRST FIREBASE CLOUD SYNC & PWA ENGINE === */
+    const cloud = { status: 'local', user: null, lastSyncedAt: null, pendingPush: false, conflictRemote: null, editingConfig: false, error: '', app: null, auth: null, db: null, sdk: null, unsub: null, pushTimer: null, modalOpen: false, installPrompt: null };
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); cloud.installPrompt = e; if (cloud.modalOpen) openCloudModal(); });
+    async function triggerPWAInstall() { if (!cloud.installPrompt) return; cloud.installPrompt.prompt(); await cloud.installPrompt.userChoice; cloud.installPrompt = null; if (cloud.modalOpen) openCloudModal(); }
+    function registerSW() { try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch (e) {} }
+    function getFirebaseConfig() {
+      if (BAKED_FIREBASE_CONFIG && BAKED_FIREBASE_CONFIG.apiKey) return BAKED_FIREBASE_CONFIG;
+      try { const p = JSON.parse(localStorage.getItem(FIREBASE_CONFIG_KEY) || 'null'); return p && p.apiKey && p.authDomain && p.projectId ? p : null; } catch (e) { return null; }
+    }
+    function parseFirebaseConfigInput(raw) {
+      const txt = String(raw || '').trim(); if (!txt) return null;
+      try { const p = JSON.parse(txt); if (p && p.apiKey && p.authDomain && p.projectId) return p; } catch (e) {}
+      const out = {};
+      ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'].forEach(k => {
+        const m = txt.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`));
+        if (m && m[1]) out[k] = m[1].trim();
+      });
+      return out.apiKey && out.authDomain && out.projectId ? out : null;
+    }
+    function getCloudShortLabel() {
+      if (!navigator.onLine && (cloud.user || getFirebaseConfig())) return 'Offline';
+      return { synced: 'Synced', syncing: 'Syncing…', signed_out: 'Sign in', offline: 'Offline', local: 'Local' }[cloud.status] || 'Local';
+    }
+    function updateCloudStatusUI() {
+      const lbl = document.getElementById('cloud-sync-label'), dot = document.getElementById('cloud-sync-dot'), sh = getCloudShortLabel();
+      if (lbl) lbl.textContent = sh;
+      if (dot) dot.style.background = sh === 'Synced' ? 'var(--accent-1)' : sh === 'Syncing…' ? 'var(--accent-4)' : sh === 'Offline' ? 'var(--accent-2)' : sh === 'Sign in' ? 'var(--accent-3)' : 'var(--ink-soft)';
+    }
+    async function initFirebaseCloud() {
+      const cfg = getFirebaseConfig();
+      if (!cfg) { cloud.status = 'local'; cloud.user = null; updateCloudStatusUI(); return; }
+      if (!navigator.onLine) { cloud.status = 'offline'; updateCloudStatusUI(); return; }
+      try {
+        cloud.status = 'syncing'; updateCloudStatusUI();
+        if (!cloud.sdk) {
+          const [a, b, c] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),
+          ]);
+          cloud.sdk = { ...a, ...b, ...c };
+        }
+        const { initializeApp, getApps, deleteApp, getAuth, onAuthStateChanged, getFirestore } = cloud.sdk;
+        if (cloud.app) { try { await deleteApp(cloud.app); } catch (e) {} cloud.app = null; }
+        cloud.app = getApps().length ? getApps()[0] : initializeApp(cfg);
+        cloud.auth = getAuth(cloud.app); cloud.db = getFirestore(cloud.app); cloud.error = '';
+        onAuthStateChanged(cloud.auth, async (user) => {
+          if (cloud.unsub) { cloud.unsub(); cloud.unsub = null; }
+          cloud.user = user || null;
+          if (!user) { cloud.status = 'signed_out'; cloud.conflictRemote = null; updateCloudStatusUI(); if (cloud.modalOpen) openCloudModal(); return; }
+          await onUserSignedIn(user);
+        });
+      } catch (e) { cloud.status = navigator.onLine ? 'signed_out' : 'offline'; cloud.error = 'Could not connect to Firebase. Local storage stays active.'; updateCloudStatusUI(); }
+    }
+    async function onUserSignedIn(user) {
+      const { doc, getDoc } = cloud.sdk;
+      cloud.status = 'syncing'; updateCloudStatusUI();
+      try {
+        const ref = doc(cloud.db, 'users', user.uid, 'planner', 'main');
+        const snap = await getDoc(ref);
+        if (!snap.exists()) { await pushStateToCloud(true); attachSnapshot(user.uid); }
+        else {
+          const rem = snap.data();
+          if (rem && rem.payload && rem.deviceId !== DEVICE_ID && Math.abs((Number(rem.updatedAt) || 0) - (Number(state._meta?.updatedAt) || 0)) > 2000) {
+            cloud.conflictRemote = rem; cloud.status = 'synced'; updateCloudStatusUI(); openCloudModal(); return;
+          }
+          attachSnapshot(user.uid); cloud.status = 'synced'; cloud.lastSyncedAt = Date.now(); updateCloudStatusUI();
+        }
+        if (cloud.modalOpen) openCloudModal();
+      } catch (e) { cloud.status = 'signed_out'; cloud.error = 'Firestore sync failed — verify Firestore Rules.'; updateCloudStatusUI(); if (cloud.modalOpen) openCloudModal(); }
+    }
+    function attachSnapshot(uidStr) {
+      if (cloud.unsub) { cloud.unsub(); cloud.unsub = null; }
+      const { doc, onSnapshot } = cloud.sdk;
+      cloud.unsub = onSnapshot(doc(cloud.db, 'users', uidStr, 'planner', 'main'), (snap) => {
+        if (!snap.exists()) return;
+        const rem = snap.data();
+        if (rem && rem.payload && rem.deviceId !== DEVICE_ID && (Number(rem.updatedAt) || 0) > (Number(state._meta?.updatedAt) || 0)) {
+          try { state = normalizeState(JSON.parse(rem.payload)); state._meta = { updatedAt: Number(rem.updatedAt), deviceId: rem.deviceId }; save(true); applyTheme(); renderApp(); cloud.status = 'synced'; cloud.lastSyncedAt = Date.now(); updateCloudStatusUI(); } catch (e) {}
+        }
+      });
+    }
+    async function resolveConflict(choice) {
+      if (!cloud.user || !cloud.conflictRemote) return;
+      const rem = cloud.conflictRemote; cloud.conflictRemote = null;
+      if (choice === 'cloud') { state = normalizeState(JSON.parse(rem.payload)); state._meta = { updatedAt: Number(rem.updatedAt) || Date.now(), deviceId: rem.deviceId }; save(true); applyTheme(); renderApp(); showToast('Loaded Cloud data'); }
+      else if (choice === 'local') { await pushStateToCloud(true); showToast('Uploaded Local data'); }
+      attachSnapshot(cloud.user.uid); cloud.status = 'synced'; updateCloudStatusUI(); if (cloud.modalOpen) openCloudModal();
+    }
+    function scheduleCloudPush() {
+      if (!cloud.user || !cloud.db || cloud.conflictRemote) return;
+      if (!navigator.onLine) { cloud.pendingPush = true; cloud.status = 'offline'; updateCloudStatusUI(); return; }
+      clearTimeout(cloud.pushTimer);
+      cloud.pushTimer = setTimeout(() => pushStateToCloud(false), 900);
+    }
+    async function pushStateToCloud(immediate = false) {
+      if (!cloud.user || !cloud.db || !cloud.sdk) return;
+      const { doc, setDoc } = cloud.sdk;
+      cloud.status = 'syncing'; updateCloudStatusUI();
+      try {
+        await setDoc(doc(cloud.db, 'users', cloud.user.uid, 'planner', 'main'), { payload: JSON.stringify(state), updatedAt: Number(state._meta?.updatedAt) || Date.now(), deviceId: DEVICE_ID });
+        cloud.status = 'synced'; cloud.lastSyncedAt = Date.now(); cloud.pendingPush = false; updateCloudStatusUI();
+        if (immediate && cloud.modalOpen) openCloudModal();
+      } catch (e) { cloud.pendingPush = true; cloud.status = navigator.onLine ? 'signed_out' : 'offline'; updateCloudStatusUI(); }
+    }
+    async function signInGoogle() {
+      if (!cloud.sdk || !cloud.auth) return;
+      const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = cloud.sdk;
+      const prov = new GoogleAuthProvider();
+      try { await signInWithPopup(cloud.auth, prov); }
+      catch (err) { if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') signInWithRedirect(cloud.auth, prov); else { cloud.error = err?.message || 'Sign-in failed.'; openCloudModal(); } }
+    }
+    async function signInEmail(e, isNew) {
+      e.preventDefault(); if (!cloud.sdk || !cloud.auth) return;
+      const form = e.target.closest('form');
+      const email = form.querySelector('[name="email"]').value.trim(), pass = form.querySelector('[name="password"]').value;
+      const { signInWithEmailAndPassword, createUserWithEmailAndPassword } = cloud.sdk;
+      try { if (isNew) await createUserWithEmailAndPassword(cloud.auth, email, pass); else await signInWithEmailAndPassword(cloud.auth, email, pass); }
+      catch (err) { cloud.error = (err?.message || 'Auth error').replace('Firebase: ', ''); openCloudModal(); }
+    }
+    async function signOutCloud() { if (cloud.unsub) { cloud.unsub(); cloud.unsub = null; } try { await cloud.sdk?.signOut(cloud.auth); } catch (e) {} cloud.user = null; cloud.status = getFirebaseConfig() ? 'signed_out' : 'local'; updateCloudStatusUI(); openCloudModal(); }
+    function saveConfigModal(e) {
+      e.preventDefault();
+      const parsed = parseFirebaseConfigInput(new FormData(e.target).get('cfg'));
+      if (!parsed) { cloud.error = 'Could not parse apiKey, authDomain, and projectId.'; openCloudModal(); return; }
+      localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(parsed));
+      cloud.editingConfig = false; cloud.error = ''; initFirebaseCloud(); openCloudModal(); showToast('Firebase config saved');
+    }
+    function clearConfigModal() { localStorage.removeItem(FIREBASE_CONFIG_KEY); signOutCloud(); }
+    function downloadBlobFile(name, content, mime) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type: mime })); a.download = name; a.click(); showToast(`Downloaded ${name}`); }
+    function dlManifest() { downloadBlobFile('manifest.json', JSON.stringify({ name: 'Zen Flow — ADHD & Ambition Planner', short_name: 'Zen Flow', start_url: './index.html', display: 'standalone', background_color: '#F5F2EB', theme_color: '#F5F2EB', icons: [{ src: './icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }] }, null, 2), 'application/json'); }
+    function dlSW() { downloadBlobFile('sw.js', `const C='zen-flow-v1';const A=['./','./index.html','./manifest.json','./icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.hostname.includes('firebase')||u.hostname.includes('gstatic')||u.hostname.includes('googleapis'))return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./index.html'))));});`, 'application/javascript'); }
+    function dlIcon() { downloadBlobFile('icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#F5F2EB"/><ellipse cx="256" cy="360" rx="146" ry="44" fill="#6B8E78"/><ellipse cx="256" cy="278" rx="112" ry="37" fill="#D4846A"/><ellipse cx="256" cy="204" rx="80" ry="30" fill="#CFA15A"/><ellipse cx="256" cy="142" rx="50" ry="23" fill="#7A8FA3"/></svg>`, 'image/svg+xml'); }
+
+    function openCloudModal() {
+      cloud.modalOpen = true;
+      const cfg = getFirebaseConfig(), showSetup = !cfg || cloud.editingConfig;
+      let body = '';
+      if (cloud.conflictRemote) {
+        body = `<div class="card-subtle stack" style="border-color:var(--accent-4);"><b>Cloud &amp; Local Data Differ</b><p style="font-size:12px;color:var(--ink-muted);margin:0;">Choose which copy to keep:</p><div class="row wrap" style="gap:6px;"><button type="button" class="btn btn-primary btn-sm" onclick="resolveConflict('cloud')">Keep Cloud</button><button type="button" class="btn btn-sm" onclick="resolveConflict('local')">Upload Local</button><button type="button" class="btn btn-sm" onclick="cloud.conflictRemote=null;openCloudModal()">Cancel</button></div></div>`;
+      } else if (showSetup) {
+        body = `<form onsubmit="saveConfigModal(event)" class="stack" style="gap:8px;"><p style="font-size:12px;color:var(--ink-muted);margin:0;">Paste your Firebase Web Config (JS or JSON):</p><textarea name="cfg" rows="5" required class="input input-full font-mono" style="font-size:11.5px;" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "..." };'>${cfg ? esc(JSON.stringify(cfg, null, 2)) : ''}</textarea><div class="row-between">${cfg ? `<button type="button" class="btn btn-sm" onclick="cloud.editingConfig=false;openCloudModal()">Cancel</button>` : '<span></span>'}<button type="submit" class="btn btn-primary btn-sm">Save &amp; Connect</button></div></form>`;
+      } else if (!cloud.user) {
+        body = `<div class="stack" style="gap:10px;"><button type="button" class="btn btn-primary" style="width:100%;" onclick="signInGoogle()">Continue with Google</button><form onsubmit="signInEmail(event,false)" class="card-subtle stack" style="gap:7px;"><input name="email" type="email" required class="input input-full" placeholder="Email" /><input name="password" type="password" required minlength="6" class="input input-full" placeholder="Password (6+ chars)" /><div class="row" style="gap:6px;"><button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Sign In</button><button type="button" class="btn btn-sm" style="flex:1;" onclick="signInEmail({preventDefault:()=>{},target:this},true)">Sign Up</button></div></form><div class="row-between"><span class="font-mono" style="font-size:11px;color:var(--ink-muted);">${esc(cfg.projectId)}</span><button type="button" class="btn btn-sm" onclick="cloud.editingConfig=true;openCloudModal()">Edit Config</button></div></div>`;
+      } else {
+        body = `<div class="card-subtle stack"><div class="row-between"><div><b>${esc(cloud.user.displayName || cloud.user.email)}</b><div class="font-mono" style="font-size:11px;color:var(--ink-muted);">${getCloudShortLabel()}</div></div><button type="button" class="btn btn-primary btn-sm" onclick="pushStateToCloud(true)">Sync Now</button></div><div class="row" style="gap:6px;"><button type="button" class="btn btn-sm" onclick="signOutCloud()">Sign Out</button><button type="button" class="btn btn-sm" style="color:var(--accent-2);" onclick="clearConfigModal()">Disconnect</button></div></div>`;
+      }
+      openModalHTML(`<div class="card stack" style="width:100%;max-width:480px;max-height:90vh;overflow-y:auto;">
+        <div class="row-between"><h3 class="font-serif" style="font-size:20px;margin:0;">Cloud Sync &amp; PWA Hosting</h3><button type="button" class="btn btn-icon btn-sm" onclick="closeModal()">${ICONS.trash}</button></div>
+        ${cloud.error ? `<div class="card-subtle" style="color:var(--accent-2);font-size:12px;">${esc(cloud.error)}</div>` : ''}
+        ${body}
+        <hr style="border:none;border-top:1px solid var(--border);margin:2px 0;"/>
+        <div class="stack" style="gap:8px;">
+          <div class="row-between"><b style="font-size:12px;">PWA Companion Files</b>${cloud.installPrompt ? `<button type="button" class="btn btn-accent btn-sm" onclick="triggerPWAInstall()">Install App</button>` : ''}</div>
+          <div class="row wrap" style="gap:6px;"><button type="button" class="btn btn-sm" onclick="dlManifest()">manifest.json</button><button type="button" class="btn btn-sm" onclick="dlSW()">sw.js</button><button type="button" class="btn btn-sm" onclick="dlIcon()">icon.svg</button></div>
+          <p style="font-size:11.5px;color:var(--ink-muted);margin:0;">Upload <code class="font-mono">index.html</code> + these 3 files to GitHub Pages or Vercel, then add your live domain in Firebase → Authentication → Settings → Authorized domains.</p>
+        </div>
+      </div>`);
+    }
+
+    /* === 21. MAIN RENDER, MIDNIGHT ROLLOVER & SHORTCUTS === */
+    let lastTab = null;
+    function renderApp() {
+      const tab = state.settings.activeTab || 'today';
+      const isTabChange = lastTab !== null && lastTab !== tab;
+      const prevY = window.scrollY;
+      renderNavigation();
+      updateCloudStatusUI();
+      updateFocusClockDOM();
+      const views = { today: renderTodayTab, work: renderWorkTab, parking: renderParkingTab, calendar: renderCalendarTab, notebook: renderNotebookTab, groceries: renderGroceriesTab, selfcare: renderSelfCareTab, fitness: renderFitnessTab, finance: renderFinanceTab };
+      const main = document.getElementById('app-main');
+      main.innerHTML = `<div class="${isTabChange ? 'tab-enter' : ''}">${(views[tab] || renderTodayTab)()}</div>`;
+      lastTab = tab;
+      if (tab === 'notebook') updateNBToolbarState();
+      if (!isTabChange) window.scrollTo(0, prevY);
+    }
+
+    function checkMidnight() {
+      const nowKey = getLocalDateKey(new Date());
+      if (nowKey !== todayKey) {
+        const prev = todayKey; todayKey = nowKey;
+        if (state.settings.activeDate === prev) state.settings.activeDate = todayKey;
+        save(); renderApp();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
+      else if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); setActiveTab('parking'); }
+      else if (e.key === 'Escape') { closeModal(); closeDrawer(); closeMoreDropdown(); }
+    });
+    window.addEventListener('online', () => { if (cloud.user && cloud.pendingPush) pushStateToCloud(false); else updateCloudStatusUI(); });
+    window.addEventListener('offline', () => updateCloudStatusUI());
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      registerSW();
+      renderApp();
+      initFirebaseCloud();
+      setInterval(checkMidnight, 30000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) checkMidnight(); });
+      window.addEventListener('focus', checkMidnight);
+    });
+  </script>
+</body>
+</html>
